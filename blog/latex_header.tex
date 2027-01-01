@@ -2,10 +2,7 @@
 \usepackage{fvextra}
 \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\},fontsize=\small}
 \RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines,breakanywhere,fontsize=\small}
-% Tables: a little smaller so the wide result tables fit the text width.
-\AtBeginEnvironment{longtable}{\footnotesize}
 \setlength{\LTcapwidth}{\linewidth}
+% Figures stay where they are written ([H]): a float deferred around a longtable overflowed the page.
 \usepackage{float}
-\let\origfigure\figure
-\let\endorigfigure\endfigure
-\renewenvironment{figure}[1][2]{\origfigure[htbp]}{\endorigfigure}
+\floatplacement{figure}{H}
