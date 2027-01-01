@@ -133,7 +133,7 @@ back to the roofline in the results, kernel by kernel, to answer exactly that.
 You might have noticed that the ceiling in that plot is 850 TFLOP/s rather than the datasheet's 989. That's not a typo.
 The datasheet number assumes a 1.83 GHz clock, but under sustained tensor-core load the H200 hits its 700 W power limit
 and slows down. Even a synthetic benchmark with all operands already sitting in shared memory tops out around
-850 TFLOP/s. Hold on to that thought, because power comes back at the end, and it turns out to be the real ceiling.
+850 TFLOP/s. Hold on to that thought, because it comes back when I measure how close the kernel gets to the roof.
 
 # Eager PyTorch: twenty kernels for four lines
 
@@ -799,8 +799,8 @@ There's one more way to look at the gap. The datasheet's 989 TFLOP/s is 4096 FLO
 794 TFLOP/s, so 660 is 83% of it. It's probably closer than that. An earlier in-kernel measurement (cycle counter
 against the global timer) found the true clock under sustained load to be about 1330–1370 MHz, lower than NVML
 reports. At 1350 MHz the peak is 730 TFLOP/s, and 660 is 90% of it, which matches the 90–94% tensor-core efficiency
-the cycle counters show. So per clock cycle the kernel is close to the roof. What it's missing is clock cycles, and
-that's a story about power, which I'll get to below.
+the cycle counters show. So per clock cycle the kernel is close to the roof. What it's missing is clock cycles: the
+GPU sits at its 700 W power limit, and the power cap, not the kernel, sets the clock.
 
 ## Peak memory
 
@@ -854,36 +854,6 @@ $y$ to bf16, which no implementation can avoid, and the folded norm is, if anyth
 reference rounding order. The test also checks that the in-place variant really does update its input, that the
 out-of-place variant leaves it alone, and that repeated calls are bitwise identical.
 
-# Why I stop at 660 TFLOP/s
-
-So the tensor cores are busy 90–94% of each kernel's run time, and the whole call hits 660 TFLOP/s. But that's only 78%
-of the 850 TFLOP/s the same GPU reaches when its operands are already in shared memory. Where does the rest go?
-
-Not into waiting, it turns out. The H200 is running out of *power*:
-
-![Power and SM clock over the whole benchmark job.](figures/power){width=95%}
-
-While the benchmarks ran, the GPU drew 695 W on average against a 700 W limit. `nvidia-smi` listed the software power
-cap as the active throttle reason in 741 of 745 samples. The SM clock averaged 1468 MHz, against a maximum of 1980 MHz.
-
-When power is the limit, the math changes. Time becomes energy divided by 700 W, and energy goes into arithmetic *and*
-into moving data. Microbenchmarks on this GPU give about 0.82 pJ per tensor-core FLOP, about 17 J per TB moved from L2
-into the SMs, and about 79 J per TB of HBM traffic. At $S = 4096$ the block does 1.24 TFLOP (1.01 J), moves 14.5 GB from
-L2 into shared memory (0.25 J), and reads about 1.3 GB from HBM (0.1 J). That adds up to about 1.35 J, or 1.9 ms at
-700 W, which is pretty much exactly the time I measure. Every byte that crosses from L2 into shared memory costs
-energy, and that energy comes straight out of the tensor cores' clock.
-
-This also changes what "optimizing" means from here on. Better scheduling won't help, because the cycles are nearly all
-used. What would help is moving fewer bytes for the same FLOPs. I tried three ways, and none of them paid off:
-
-- **Bigger tiles** (192 × 256) need less L2 traffic per FLOP, but they leave room for only 2–3 ring slots, and the
-  tensor cores starve.
-- **Multicast**, where pairs of SMs share one copy of each weight slice through Hopper's thread-block clusters, would
-  halve the L2 reads of the weights. In my implementation, multicast delivery topped out at 4–5 TB/s and throughput
-  halved. I suspect this can be done better, but I didn't find how.
-- **Smarter rasterization** already cut HBM reads by a quarter, and by the energy model what's left is worth at most
-  about 3%.
-
 # Discussion
 
 `torch.compile` does most of what a person would do by hand. It fuses every chain of elementwise ops into a single
@@ -894,7 +864,7 @@ to beat.
 The last 4–8% needed knowledge the compiler doesn't use: that two GEMMs share both their input and their output tile,
 that a per-row scale commutes with a matmul, and that Hopper's copy engine can do an add on the way out. Getting there
 also meant writing a matmul as fast as cuBLAS, out of WGMMA, TMA and a carefully sized pipeline. And after all of that,
-the ceiling turned out to be the power supply. At this point the last few percent are hiding in the bytes, not the FLOPs.
+the ceiling turned out to be the power limit.
 
 There's one idea I haven't tried yet: launching the 9 µs row-scale kernel with programmatic dependent launch, so it
 overlaps the start of the gate/up kernel. That should be worth about 0.5%, which is about the size of my measurement
