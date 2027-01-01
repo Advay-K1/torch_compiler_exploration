@@ -8,16 +8,16 @@ date: January 2027
 
 When a language model processes a long prompt (the *prefill*), every layer sees thousands of tokens at once, and almost
 all of the work turns into big matrix multiplications. In Qwen3-8B most of that work sits in one place: the MLP block at
-the end of each layer, which accounts for 78% of the layer's weight-matmul FLOPs. So if we want prefill to be fast,
+the end of each layer, which accounts for 78% of the layer's weight-matmul FLOPs. So if you want prefill to be fast,
 this is the block to care about.
 
-In this post we'll take that block, written as a dozen lines of PyTorch, and follow it all the way down to GPU machine
-code. Twice, actually. The first time we let `torch.compile` do the work, and open up each layer of the compiler to see
-what it produces and which kernels it finally launches. The second time we write the block ourselves as a CUDA kernel
+In this post I'll take that block, written as a dozen lines of PyTorch, and follow it all the way down to GPU machine
+code. Twice, actually. The first time I let `torch.compile` do the work, and open up each layer of the compiler to see
+what it produces and which kernels it finally launches. The second time I write the block myself as a CUDA kernel
 for the H200, adding one idea at a time and measuring each one, in the spirit of Simon Boehm's excellent
 [matmul worklog](https://siboehm.com/articles/22/CUDA-MMM).
 
-Here's where we end up, at a prompt length of 4096 tokens:
+Here's where I end up, at a prompt length of 4096 tokens:
 
 | S = 4096 tokens | ms / call | TFLOP/s | launches | extra memory | vs eager |
 |---|---:|---:|---:|---:|---:|
@@ -27,10 +27,10 @@ Here's where we end up, at a prompt length of 4096 tokens:
 | cuBLAS, 3 matmuls only | 1.897 | 652 | 3 | – | 1.42× |
 | **custom kernel (in place)** | **1.874** | **660** | **3** | **96 MiB** | **1.44×** |
 
-Two things jump out. `torch.compile` gets us most of the way, 1.35× over eager for one line of code. And the last
+Two things jump out. `torch.compile` gets most of the way there, 1.35× over eager for one line of code. And the last
 stretch is small but real: the custom kernel is another 6% faster and needs 2.7× less memory. It even beats cuBLAS
 running just the three matmuls, which is a little unfair to cuBLAS, since that row skips the RMSNorm, the SiLU and the
-residual entirely. We include it as a yardstick for what NVIDIA's own GEMMs do with the same FLOPs.
+residual entirely. I include it as a yardstick for what NVIDIA's own GEMMs do with the same FLOPs.
 
 All numbers are from one NVIDIA H200 (132 SMs, 141 GB of HBM3e, a 700 W power limit) running the real layer-0 weights of
 Qwen3-8B in bf16, with PyTorch 2.16, CUDA 13.2 and Triton 3.9. Times are for back-to-back calls, taking the median of
@@ -39,9 +39,9 @@ three rounds of about a second each.[^noise]
 [^noise]: Run-to-run spread was 0.1–0.9% for most variants and up to 2.4% for a few. Differences of 1% between two
     rows should be read as "about the same".
 
-# The block we're optimizing
+# The block I'm optimizing
 
-Here is the whole block. We wrote SiLU and RMSNorm by hand, pretending the library doesn't have them, which also keeps
+Here is the whole block. I wrote SiLU and RMSNorm by hand, pretending the library doesn't have them, which also keeps
 every operation visible to the compiler:
 
 ```python
@@ -82,7 +82,7 @@ class MLPBlock(nn.Module):
         return x + self.mlp(self.post_attention_layernorm(x))
 ```
 
-Both helpers upcast to FP32 internally and round back to bf16, just like the Hugging Face implementation, so our
+Both helpers upcast to FP32 internally and round back to bf16, just like the Hugging Face implementation, so my
 numerics match what people actually run.
 
 ## What it computes
@@ -102,7 +102,7 @@ Or, as a picture:
 
 ![Dataflow of the MLP block.](figures/block){width=100%}
 
-We'll keep these colors for the rest of the post: blue for matmuls, orange for RMSNorm, green for SiLU, yellow for the
+I'll keep these colors for the rest of the post: blue for matmuls, orange for RMSNorm, green for SiLU, yellow for the
 residual. (`nn.Linear` stores its weight as `[out_features, in_features]`, which is why every projection multiplies by a
 transpose.) Each of the three weight matrices holds $4096 \times 12288 \approx 50$ M values, so that's 96 MiB each in
 bf16 and 302 MB for the block.
@@ -125,9 +125,10 @@ $S$. That makes the arithmetic intensity roughly $S$ FLOPs per byte. The H200's 
 dominate, is at about $850 \text{ TFLOP/s} / 4.3 \text{ TB/s} \approx 200$ tokens. Decoding one token at a time lives
 far to the left of that point. Prefill lives far to the right:
 
-![Attainable throughput versus prompt length, with our measured implementations.](figures/roofline){width=80%}
+![Attainable throughput versus prompt length, with my measured implementations.](figures/roofline){width=80%}
 
-So for every prompt length we care about, the question is simply how close we get to peak TFLOP/s.
+So for every prompt length I care about, the question is simply how close I get to peak TFLOP/s. I'll come
+back to the roofline in the results, kernel by kernel, to answer exactly that.
 
 You might have noticed that the ceiling in that plot is 850 TFLOP/s rather than the datasheet's 989. That's not a typo.
 The datasheet number assumes a 1.83 GHz clock, but under sustained tensor-core load the H200 hits its 700 W power limit
@@ -168,7 +169,7 @@ thing is that every one of them leaves behind an artifact you can read:
 
 ![The `torch.compile` stack and what each layer leaves behind.](figures/compile_stack){width=95%}
 
-To dump all of these we set `TORCH_LOGS="graph_code,post_grad_graphs,fusion,output_code"` and `TORCH_COMPILE_DEBUG=1`.
+To dump all of these I set `TORCH_LOGS="graph_code,post_grad_graphs,fusion,output_code"` and `TORCH_COMPILE_DEBUG=1`.
 Everything below is copied from those dumps, which live in the repo under `results/h200/inductor_default/`.
 
 ## Dynamo: catching the graph
@@ -177,10 +178,10 @@ The first layer, TorchDynamo, hooks into CPython's frame evaluation (via PEP 523
 `forward`, it runs the bytecode *symbolically*, writing every tensor operation into an FX graph as it goes. Whenever it
 relies on a Python-level fact, such as "the input is a bf16 CUDA tensor of shape `[1, 4096, 4096]`", it records a
 *guard*. On later calls, if all the guards pass, it skips straight to the compiled code. If one fails, it recompiles.
-(This is why, with `dynamic=False`, every new sequence length triggers a fresh compile, and why we warm up each length
+(This is why, with `dynamic=False`, every new sequence length triggers a fresh compile, and why I warm up each length
 before timing it.)
 
-At this stage the graph still looks a lot like our source, one line per operation, with the source line attached:
+At this stage the graph still looks a lot like my source, one line per operation, with the source line attached:
 
 ```python
 # File: mlp.py:19 in forward, code: mean_squared_x = (x*x).sum(dim = -1, keepdim = True) / x.shape[-1]
@@ -198,7 +199,7 @@ no call into a library Dynamo can't trace, so it got everything.
 ## AOTAutograd: making the graph boring (in a good way)
 
 Next, AOTAutograd traces that graph again, this time through PyTorch's dispatcher, all the way down to ATen and `prims`
-operators. Since we're under `torch.no_grad()`, we only get a forward graph. Along the way two important things happen.
+operators. Since the block runs under `torch.no_grad()`, there's only a forward graph. Along the way two important things happen.
 It *functionalizes* the graph, replacing in-place operations and aliasing views with pure ones. And it *decomposes*
 composite operators into simpler pieces. `nn.Linear` turns into a `permute` of the weight plus a plain 2-D `mm`, and
 `.float()` turns into `prims.convert_element_type`:
@@ -226,7 +227,7 @@ doesn't try to write matmuls itself.
 Then the *scheduler* decides what to fuse. Two nodes can share a kernel when the consumer reads the producer's output at
 the same index the producer writes it (or in a compatible way, for reductions). Fusing them means the intermediate
 value stays in registers and never touches memory. The scheduler is greedy and scores candidates by how much memory
-traffic they save, and for our block it lands here:
+traffic they save, and for my block it lands here:
 
 ![How the 20 ATen nodes end up in kernels. Each color is one kernel.](figures/fusion){width=95%}
 
@@ -236,7 +237,7 @@ cuBLAS calls:
 - **All of RMSNorm becomes one reduction kernel** (`triton_red_fused_..._0`). The sum of squares and the normalization
   read the same row, so they fuse into a two-pass loop over each row's 4096 elements.
 - **SiLU and the multiply become one pointwise kernel** (`triton_poi_fused_..._1`). Notice that this works even though
-  the `up` matmul sits *between* them in the graph. The scheduler only cares about dependencies, not the order we wrote
+  the `up` matmul sits *between* them in the graph. The scheduler only cares about dependencies, not the order I wrote
   things in.
 - **The residual add gets its own pointwise kernel** (`triton_poi_fused_..._2`), since there's no way to fuse it into
   the cuBLAS call before it.
@@ -298,7 +299,7 @@ left to gain here.
 ## Triton: all the way down to SASS
 
 You might have noticed that `XBLOCK` isn't pinned down in the source. That's on purpose. Inductor's pointwise autotuner
-compiles a few configurations, times them on the first call, and keeps the winner. We found both candidates in the
+compiles a few configurations, times them on the first call, and keeps the winner. I found both candidates in the
 cache: `XBLOCK=512` with 8 warps, and the one that won, `XBLOCK=1024` with 4 warps. Each went through Triton's own
 compiler pipeline:
 
@@ -338,13 +339,13 @@ Here's what actually runs on the GPU for one compiled call:
 | `triton_poi_fused_…_add_2` | 21.5 | 16384 × 128 | residual add |
 
 The time spent outside the GEMMs drops from 870 µs to 111 µs, and HBM traffic falls from 4.1 GB to 1.2 GB. That's how
-`torch.compile` gets 1.35× over eager at every prompt length we tried. It's worth pausing on what's left, though: 93%
+`torch.compile` gets 1.35× over eager at every prompt length I tried. It's worth pausing on what's left, though: 93%
 of the time is now matmul, and those matmuls are cuBLAS.
 
 ![Compulsory HBM traffic per call at S = 4096.](figures/traffic){width=85%}
 
 This plot counts the bytes each kernel must read and write at a minimum (GEMM operand re-reads from L2 aren't counted).
-Compilation wipes out the FP32 temporaries. Our custom kernel, as we'll see, also gets rid of $n$, $g$ and $u$.
+Compilation wipes out the FP32 temporaries. My custom kernel, as you'll see, also gets rid of $n$, $g$ and $u$.
 
 ## Can max-autotune beat cuBLAS?
 
@@ -364,7 +365,7 @@ SingleProcess AUTOTUNE benchmarking takes 1.1769 seconds and 1.8649 seconds prec
 Nope, cuBLAS keeps gate and up. But `down_proj` gets interesting. The best Triton template there reaches 95.6% of
 cuBLAS, and a template has one trick cuBLAS doesn't: Inductor can fuse the *next* pointwise op into its epilogue. The
 scheduler benchmarks the fused version, finds it's a wash ("`fusing buf5 with buf6 cause 1.000x speedup`"), and takes
-it. So the residual add disappears into `triton_tem_fused_..._2`, and we're down to 5 kernels.
+it. So the residual add disappears into `triton_tem_fused_..._2`, and I'm down to 5 kernels.
 
 It also tries fusing SiLU × up into the epilogue of the gate or the up matmul, reading the other GEMM's output from
 memory, and turns both down ("`1.005x slowdown`"). Even if that had worked, it would only have saved the round trip of
@@ -373,7 +374,7 @@ a one-GEMM template can express.
 
 In the end, max-autotune ties default mode, 1.998 ms against 1.994 ms. It saved a 21 µs kernel and paid about the same
 for a slightly slower matmul. One fun detail: the tile shape Inductor settled on, 128 × 256 × 64 with 4 stages and
-8 warps, is exactly the tile our custom kernel uses. Great minds, apparently.
+8 warps, is exactly the tile my custom kernel uses. Great minds, apparently.
 
 ## What's left on the table
 
@@ -386,12 +387,12 @@ and that 1.2 GB of traffic, come from things no general-purpose graph compiler d
 - RMSNorm writes out a normalized copy of $x$ that nothing but the gate and up GEMMs ever reads.
 - The residual add reads $y$ back in right after the GEMM wrote it.
 
-Those are our targets. Be honest with yourself about the size of the prize, though: together they're worth about 7%.
+Those are my targets. Be honest with yourself about the size of the prize, though: together they're worth about 7%.
 Everything else has to come from writing a matmul that's at least as fast as cuBLAS, which is the hard part.
 
-# Writing our own kernel
+# Writing my own kernel
 
-Our version runs the block in three launches instead of six:
+My version runs the block in three launches instead of six:
 
 1. **`rms_scale`** computes one FP32 scale per row, $r_i = 1/\sqrt{\tfrac{1}{d}\sum_j x_{ij}^2 + \epsilon}$. It reads
    $x$ once, writes 16 KB, and takes 9 µs.
@@ -399,17 +400,17 @@ Our version runs the block in three launches instead of six:
    with both GEMMs, the norm scale and the SiLU all in one kernel. The only thing it writes is $h$.
 3. **down** computes $y = x + h W_d^\top$, and lets the TMA engine add the residual while it stores the tile.
 
-(The primes on $W_g'$ and $W_u'$ are a hint about where the RMSNorm weight went. We'll get to that.)
+(The primes on $W_g'$ and $W_u'$ are a hint about where the RMSNorm weight went. I'll get to that.)
 
 Both big kernels come from the same template, specialized for the two phases. The template builds on the matmul kernel
-from an earlier worklog of ours, which already beat cuBLAS on the bare MLP; here we extend it to the whole block. It
-only runs on Hopper (`sm_90a`), because it leans on hardware that older GPUs don't have. We'll walk through it in the
+from an earlier worklog of mine, which already beat cuBLAS on the bare MLP; here I extend it to the whole block. It
+only runs on Hopper (`sm_90a`), because it leans on hardware that older GPUs don't have. I'll walk through it in the
 order the data flows.
 
 ## A quick tour of Hopper
 
 An H200 has 132 streaming multiprocessors (SMs). Each one has 228 KB of shared memory, 64K 32-bit registers, and four
-tensor cores that together do 4096 bf16 FLOPs per clock. Four Hopper features matter for us:
+tensor cores that together do 4096 bf16 FLOPs per clock. Four Hopper features matter here:
 
 - **WGMMA** (`wgmma.mma_async`). A *warpgroup* of 4 warps (128 threads) issues a single asynchronous matrix-multiply
   instruction as large as $64 \times 256 \times 16$. It reads its operands straight out of shared memory through
@@ -419,40 +420,40 @@ tensor cores that together do 4096 bf16 FLOPs per clock. Four Hopper features ma
 - **Transaction-count barriers.** Hopper's shared-memory `mbarrier`s can count bytes, so a TMA copy can announce
   "these 48 KB have arrived" and threads can simply wait for that.
 - **TMA reduce.** The same copy engine can *add* a shared-memory tile into global memory instead of overwriting it.
-  This one will save us later.
+  This one will save me later.
 
 ## Tiling: one 128 × 256 tile at a time
 
-Like every fast matmul, we split the output $C = A B^\top$ into tiles and give each tile to one thread block (a CTA).
+Like every fast matmul, I split the output $C = A B^\top$ into tiles and give each tile to one thread block (a CTA).
 The CTA walks along the shared dimension $K$ in steps, multiplying a slice of $A$'s rows by a slice of $B$'s rows and
 adding the result into its accumulator. How big should a tile be? Bigger is better for arithmetic intensity, since each
 step loads $(M_t + N_t) \cdot K_t$ elements and does $2 M_t N_t K_t$ FLOPs with them.
 
-We use $M_t \times N_t \times K_t = 128 \times 256 \times 64$. Each step loads a $128 \times 64$ slice of $x$ (16 KB) and
+I use $M_t \times N_t \times K_t = 128 \times 256 \times 64$. Each step loads a $128 \times 64$ slice of $x$ (16 KB) and
 a $256 \times 64$ slice of the weight (32 KB), then does 4.2 MFLOP with them. That's 85 FLOPs per byte. Let's do the
 napkin math on whether that's enough. At 4096 FLOP/clock, the tensor cores chew through one step in 1024 cycles, so the
 SM has to receive 47 bytes every cycle just to keep up. Across all 132 SMs, at the clock they actually run at, that's
-about 9 TB/s. HBM only delivers 4.3 TB/s (we measured it), and L2 delivers 9.1 TB/s, so the operands had better come
-mostly from L2, and we'd better start loading them well before we need them. Both of those will shape the design.
+about 9 TB/s. HBM only delivers 4.3 TB/s (I measured it), and L2 delivers 9.1 TB/s, so the operands had better come
+mostly from L2, and I'd better start loading them well before I need them. Both of those will shape the design.
 
 ![Tiling of the gate (or up) GEMM, not to scale.](figures/tiling){width=80%}
 
 The orange strips are one *ring slot*: everything one k-step needs. The blue tile in $C$ collects 64 of those steps.
 
 Why not an even bigger tile? Registers. With 128 × 256 FP32 values spread over 256 threads, the accumulator alone
-already takes 128 registers per thread (more on that below). We did try 192 × 256 in the earlier kernel, and it left
+already takes 128 registers per thread (more on that below). I did try 192 × 256 in the earlier kernel, and it left
 shared memory for only 2–3 pipeline slots. The tensor cores starved.
 
 At $S = 4096$ the gate/up phase has $32 \times 48 = 1536$ tiles, and the down phase has $32 \times 16 = 512$. That's
-about 11.6 and 3.9 tiles per SM. The kernel is *persistent*: we launch exactly 132 CTAs, one per SM, and each one
-loops over tiles `b, b + 132, b + 264, …`. That way we pay each CTA's setup cost only once, and the pipeline can keep
+about 11.6 and 3.9 tiles per SM. The kernel is *persistent*: I launch exactly 132 CTAs, one per SM, and each one
+loops over tiles `b, b + 132, b + 264, …`. That way I pay each CTA's setup cost only once, and the pipeline can keep
 flowing from one tile straight into the next.
 
 ## Feeding the tensor cores: a ring without a producer
 
 A matmul is only fast if the next operands are already sitting in shared memory when the tensor cores finish the current
-ones. A 48 KB load can take anywhere from hundreds of nanoseconds to over a microsecond to arrive, so we need several
-loads in flight at all times. We split shared memory into a *ring* of 4 slots, 48 KB each (192 KB total), and let the
+ones. A 48 KB load can take anywhere from hundreds of nanoseconds to over a microsecond to arrive, so I need several
+loads in flight at all times. I split shared memory into a *ring* of 4 slots, 48 KB each (192 KB total), and let the
 loads run up to 3 slots ahead of the math:
 
 ```cpp
@@ -463,7 +464,7 @@ constexpr int SLOT = A_BYTES + B_BYTES;                         // 48 KB per rin
 ```
 
 Who issues the loads? The standard Hopper answer (used in CUTLASS, for example) is a dedicated *producer* warpgroup
-that does nothing but load, feeding *consumer* warpgroups that do the math. We don't have a producer at all. When you
+that does nothing but load, feeding *consumer* warpgroups that do the math. I don't have a producer at all. When you
 think about it, issuing a TMA load takes just two things: one thread, and the knowledge that the slot is free. So
 whichever warp finishes with a slot *last* issues that slot's next load:
 
@@ -491,7 +492,7 @@ warp per slot, a few cycles against the 1024 cycles of math in each slot. In ste
 While both warpgroups work on slot $k$, the loads for slots $k+1$ through $k+3$ are in flight. As soon as the last warp
 is done with slot $k$, it refills that buffer with slot $k+4$.
 
-How many slots do we need? We measured it. With 2 slots the tensor cores were busy 55% of the time. With 3 slots, 86%.
+How many slots do I need? I measured it. With 2 slots the tensor cores were busy 55% of the time. With 3 slots, 86%.
 With 4 slots, 98%. Four it is, and four slots plus the epilogue buffers use up 224 KB of the 227 KB a CTA can get. So
 there's no room for a fifth anyway.
 
@@ -525,14 +526,14 @@ overlaps with computing.
 ![The tile split between the two warpgroups (left), and one thread's register budget (right).](figures/registers){width=100%}
 
 Here's the register math. A $64 \times 256$ FP32 accumulator spread over 128 threads is 128 registers per thread. That's
-half the register file gone before we've computed a single address, and it's why 256 columns is as wide as a warpgroup
+half the register file gone before I've computed a single address, and it's why 256 columns is as wide as a warpgroup
 can go. The gate/up kernel ends up at exactly 255 registers per thread, the hardware maximum, with no spills. The
 next section explains where the other 64 went.
 
 ## Fusing gate and up into one tile
 
-This is the fusion the compiler couldn't do. Our gate/up kernel computes *both* GEMMs for the same 128 × 256 output tile,
-one after the other: 64 k-steps for `gate`, then 64 k-steps for `up`, all through the same ring. In between, we turn the
+This is the fusion the compiler couldn't do. My gate/up kernel computes *both* GEMMs for the same 128 × 256 output tile,
+one after the other: 64 k-steps for `gate`, then 64 k-steps for `up`, all through the same ring. In between, I turn the
 gate accumulator into $\mathrm{SiLU}(g)$, round it to bf16, and pack two values into each register:
 
 ```cpp
@@ -549,8 +550,8 @@ After the up pass, the epilogue multiplies the two and writes out $h$, and that'
 
 ![The life of one gate/up tile.](figures/gateup){width=100%}
 
-Those packed gate values are where the extra 64 registers per thread went. Couldn't we park them in shared memory
-instead? We could, and an earlier version did exactly that. But it takes 64 KB, more than a whole ring slot, so the ring
+Those packed gate values are where the extra 64 registers per thread went. Couldn't I park them in shared memory
+instead? I could, and an earlier version did exactly that. But it takes 64 KB, more than a whole ring slot, so the ring
 drops to 3 slots, and it turned out slower. Registers it is.
 
 There's a nice bonus, too. Both passes read the same 128 rows of $x$, so on the up pass those rows come straight out of
@@ -559,9 +560,9 @@ L2, because the gate pass just loaded them.
 ## SiLU, the cheap way
 
 An epilogue should be quick next to the 64 k-steps before it. In an earlier version, though, the gate/up epilogue took
-12,900 cycles while the down epilogue took 1,800. That's a big gap for what should be a few multiplies. We put cycle
+12,900 cycles while the down epilogue took 1,800. That's a big gap for what should be a few multiplies. I put cycle
 counters inside the kernel and traced it to SiLU's division. It turns out that `x / (1 + exp(-x))` in CUDA C++ compiles
-to an IEEE-correct division, which is a multi-instruction sequence with a slow path. So we swapped in the
+to an IEEE-correct division, which is a multi-instruction sequence with a slow path. So I swapped in the
 single-instruction approximations:
 
 ```cpp
@@ -580,21 +581,21 @@ the gate/up epilogue shrinks to 4.4% of the kernel's time, and the down epilogue
 
 ## Getting the tile out: swizzles and TMA stores
 
-When a tile is finished, each thread holds 128 FP32 values, scattered across rows in the WGMMA accumulator layout. We
+When a tile is finished, each thread holds 128 FP32 values, scattered across rows in the WGMMA accumulator layout. I
 convert them to bf16, write them into a $64 \times 64$ staging box in shared memory, and have one thread issue a TMA
-store of the box out to global memory. Four boxes cover the 256 columns. They go through a two-entry buffer, so we can
+store of the box out to global memory. Four boxes cover the 256 columns. They go through a two-entry buffer, so I can
 fill the next box while the previous one is being stored.
 
 There's one trap here. Shared memory is split into 32 banks of 4 bytes, and if every row of a tile started at bank 0,
 the eight threads writing the same column of eight rows would all hit the same banks and queue up behind each other.
 TMA and WGMMA both support a *128-byte swizzle* to avoid this: 16-byte chunk $i$ of row $r$ is stored at position
-$i \oplus (r \bmod 8)$. Our epilogue writes using the same formula, `(i ^ (r & 7)) * 16`, so neither the writes nor the
+$i \oplus (r \bmod 8)$. My epilogue writes using the same formula, `(i ^ (r & 7)) * 16`, so neither the writes nor the
 TMA reads conflict:
 
 ![Without swizzling (left) and with the 128-byte swizzle (right).](figures/swizzle){width=85%}
 
 On the left, chunk 0 of every row lands in the same bank group. On the right, the eight rows of any column are spread
-across all eight. We set the same swizzle on the tensor maps for the operand loads, so WGMMA reads its operands without
+across all eight. I set the same swizzle on the tensor maps for the operand loads, so WGMMA reads its operands without
 conflicts too.
 
 ## Which tiles run together matters
@@ -604,13 +605,13 @@ In plain row-major order, the first wave covers about 3 rows of tiles across all
 *all* of $W_g$ and $W_u$ out of HBM at once. So does every wave after it, and 192 MB of gate and up weights has no chance
 of staying in a 50 MB L2.
 
-Instead, we walk the tiles in groups of 16 row tiles, going down a column of 16 before stepping right. Now a wave covers
-16 token rows and only about 9 weight tiles, so each weight tile we read from HBM gets used by 16 SMs while it's still in
+Instead, I walk the tiles in groups of 16 row tiles, going down a column of 16 before stepping right. Now a wave covers
+16 token rows and only about 9 weight tiles, so each weight tile I read from HBM gets used by 16 SMs while it's still in
 L2:
 
 ![The first 132 tiles in flight, in row-major order (left) and grouped by 16 rows (right), for gate/up at S = 4096.](figures/raster){width=100%}
 
-At $S = 4096$ this cut the gate/up phase's HBM reads from 1.05 GB to 0.78 GB. We also tried groups of 8, which came out
+At $S = 4096$ this cut the gate/up phase's HBM reads from 1.05 GB to 0.78 GB. I also tried groups of 8, which came out
 worse (1.06 GB), because each wave then spans too many columns. The scheduling itself is just a few lines:
 
 ```cpp
@@ -628,7 +629,7 @@ What happens when there aren't enough tiles to go around? At $S = 1024$ the down
 tiles for 132 SMs, and at $S = 512$ only 64. For those cases the kernel can split each tile's K loop across 2 or 4 CTAs.
 Each writes its FP32 partial sums to a scratch buffer and bumps a counter, and the last one to finish adds everything up
 and runs the epilogue. A small cost model (tile count, waves, and the measured cost of combining) picks the split for
-each phase. At the lengths in this post it only kicks in below about 1K tokens, so you won't see it in our numbers.
+each phase. At the lengths in this post it only kicks in below about 1K tokens, so you won't see it in my numbers.
 
 ## Folding RMSNorm into the weights
 
@@ -638,30 +639,30 @@ both of those commute with the matmul,
 $$ n\,W^\top = \operatorname{diag}(r)\; x \,\operatorname{diag}(w)\, W^\top = \operatorname{diag}(r)\,\bigl(x\, W'^\top\bigr),
 \qquad W' = W \operatorname{diag}(w). $$
 
-So we fold the norm weight into $W_g$ and $W_u$ once, when the model is loaded ($W'_{kj} = W_{kj}\, w_j$, rounded to
+So I fold the norm weight into $W_g$ and $W_u$ once, when the model is loaded ($W'_{kj} = W_{kj}\, w_j$, rounded to
 bf16), and the gate/up kernel reads $x$ directly. The per-row scale $r$ comes from the little 9 µs kernel and gets
 applied to the accumulator in the epilogue, right *before* SiLU; you saw it as `sc` in the code above. The normalized
 tensor $n$ never exists.
 
 This isn't bit-identical to the reference. Hugging Face rounds $x \cdot r$ to bf16 and then multiplies by $w$, while
-we round $W \cdot w$ once and apply $r$ in FP32. Against an FP32 reference, though, the folded version is just as
+I round $W \cdot w$ once and apply $r$ in FP32. Against an FP32 reference, though, the folded version is just as
 accurate (see Correctness below). It costs about 0.5% of gate/up throughput for the extra multiply and the two floats
 each thread loads per tile.
 
 ## The residual, three ways
 
-The last piece is $y = x + h W_d^\top$. This sounds like the easiest part. It took us three tries, and we measured each
+The last piece is $y = x + h W_d^\top$. This sounds like the easiest part. It took me three tries, and I measured each
 one with cycle counters inside the down kernel.
 
 **Attempt 1: load $x$ in the epilogue.** Each thread reads the residual values for its 128 outputs from global memory
 and adds them before rounding. Simple enough, but those loads are scattered in the WGMMA accumulator layout, and the
 epilogue has to wait for them. The share of time the tensor cores were busy dropped from 94% to 81%. Ouch.
 
-**Attempt 2: start the accumulator at $x$.** What if we load the residual into the accumulator registers before the
+**Attempt 2: start the accumulator at $x$.** What if I load the residual into the accumulator registers before the
 first k-step, so the WGMMAs just add onto it? This was even worse. Every tile now begins with a global load that the
 first WGMMA depends on, so the pipeline stalls at the start of every tile. Efficiency fell to 57%.
 
-**Attempt 3: let the TMA engine do the add.** Remember TMA reduce? We change the store of each $64 \times 64$ box into a
+**Attempt 3: let the TMA engine do the add.** Remember TMA reduce? I change the store of each $64 \times 64$ box into a
 *reduction* into the residual tensor:
 
 ```cpp
@@ -673,14 +674,14 @@ asm volatile("cp.reduce.async.bulk.tensor.2d.global.shared::cta.add.tile.bulk_gr
              :: "l"(map), "r"(smem_addr(src)), "r"(c0), "r"(c1) : "memory");
 ```
 
-Now the copy engine reads the residual, adds our tile in bf16, and writes it back, asynchronously, with no thread
+Now the copy engine reads the residual, adds my tile in bf16, and writes it back, asynchronously, with no thread
 waiting on anything. The epilogue's instructions are identical to the plain store. Efficiency: 93.9%, against 94.0%
 with no residual at all. The residual is free.
 
 ![Down-kernel efficiency for the three ways of adding the residual.](figures/residual){width=80%}
 
 There is one catch. The result lands *in* the residual tensor, so $y$ overwrites $x$. For an inference engine that's
-exactly what you want, since the residual stream gets updated in place layer after layer anyway, and it's what our
+exactly what you want, since the residual stream gets updated in place layer after layer anyway, and it's what my
 "in place" variant does. For an out-of-place call, the wrapper first copies $x$ into a fresh tensor, which costs 58 µs
 at $S = 4096$ (3%). The rounding still matches Hugging Face: $\mathrm{bf16}(x + \mathrm{bf16}(\text{mlp}))$.
 
@@ -728,7 +729,7 @@ K-split, and launches both phases on the current stream. The extension is JIT-co
 
 ## Latency and throughput
 
-So how did we do? Here are the full timings, in milliseconds per call:
+So how did I do? Here are the full timings, in milliseconds per call:
 
 | S | eager | compile | max-autotune | cuBLAS, 3 GEMMs | custom | **custom, in place** | custom, unfused norm |
 |---:|---:|---:|---:|---:|---:|---:|---:|
@@ -738,7 +739,7 @@ So how did we do? Here are the full timings, in milliseconds per call:
 | 8192 | 5.324 | 3.965 | 3.956 | 3.767 | 3.877 | **3.799** | 3.876 |
 | 16384 | 10.643 | 7.951 | – | 7.574 | 7.664 | **7.606** | 7.683 |
 
-(We only compiled max-autotune at 4096 and 8192, since each length costs a minute of autotuning.) The same data as
+(I only compiled max-autotune at 4096 and 8192, since each length costs a minute of autotuning.) The same data as
 throughput, counting only the matmul FLOPs ($6 \cdot S \cdot 4096 \cdot 12288$):
 
 ![Throughput versus prompt length.](figures/tflops){width=85%}
@@ -757,9 +758,53 @@ A few things stand out:
 - The out-of-place version pays for copying $x$, and the unfused-norm version pays for a separate 22 µs RMSNorm kernel.
   Both still beat `torch.compile` by 3–6%.
 
+## How close to the roofline?
+
+Faster than the alternatives is nice, but how far from the hardware's limit is this? The roofline gives two limits: a
+kernel can't move data faster than HBM allows, and it can't compute faster than the tensor cores allow. Which one
+applies depends on its arithmetic intensity. For the whole call at $S = 4096$:
+
+| S = 4096 | TFLOP/s | % of datasheet peak (989) | % of measured ceiling (850) |
+|---|---:|---:|---:|
+| eager | 460 | 47% | 54% |
+| `torch.compile` | 620 | 63% | 73% |
+| max-autotune | 619 | 63% | 73% |
+| cuBLAS, 3 matmuls only | 652 | 66% | 77% |
+| **custom (in place)** | **660** | **67%** | **78%** |
+
+So the best version reaches two thirds of the datasheet number and 78% of what the chip delivers when nothing but
+tensor-core math is running. To see where the gap comes from, it helps to put every kernel on the roofline
+individually:
+
+![Every kernel of one call on the roofline (left), and a close-up of the compute-bound ones (right).](figures/roofline_kernels){width=100%}
+
+The kernels fall into two clean groups, about four orders of magnitude apart in intensity.
+
+The **elementwise and norm kernels** sit at 0.1–1 FLOP per byte, right on the bandwidth roof. Compiled SiLU × up moves
+data at 4.5 TB/s and the residual add at 4.7 TB/s, 94% and 97% of the 4.8 TB/s datasheet bandwidth. Even eager's
+individual `neg` and divide kernels reach 87–90%. The stragglers are Inductor's RMSNorm at 3.1 TB/s (it reads each row
+twice, and I count it only once) and my 9 µs `rms_scale` at 3.7 TB/s, which is so short that ramp-up and tail effects
+matter. In other words, none of these kernels is badly written. Eager is slow because it runs 17 of them, not because
+any one is slow, and the only way to beat the bandwidth roof is to not launch the kernel at all. That's what fusion
+does.
+
+The **matmuls** sit at 1500–2500 FLOP per byte, far to the right of the ridge, under the compute roof. In the profiled
+burst (where the clock hasn't dropped yet), cuBLAS reaches 798 TFLOP/s and my down kernel 802, both 81% of the
+datasheet peak. My gate/up kernel is at 776, a little lower per FLOP than cuBLAS, because it also runs the SiLU epilogue
+and switches between two GEMMs per tile. It still wins overall because it deletes the 67 µs SiLU kernel and the
+traffic of $g$ and $u$.
+
+There's one more way to look at the gap. The datasheet's 989 TFLOP/s is 4096 FLOPs per clock per SM, times 132 SMs, at
+1.83 GHz. During the benchmarks `nvidia-smi` reported an average SM clock of 1468 MHz, and at that clock the peak is
+794 TFLOP/s, so 660 is 83% of it. It's probably closer than that. An earlier in-kernel measurement (cycle counter
+against the global timer) found the true clock under sustained load to be about 1330–1370 MHz, lower than NVML
+reports. At 1350 MHz the peak is 730 TFLOP/s, and 660 is 90% of it, which matches the 90–94% tensor-core efficiency
+the cycle counters show. So per clock cycle the kernel is close to the roof. What it's missing is clock cycles, and
+that's a story about power, which I'll get to below.
+
 ## Peak memory
 
-Speed isn't the only thing fusion buys us. To measure memory, we wrap one call (after a warm-up call) with
+Speed isn't the only thing fusion buys. To measure memory, I wrap one call (after a warm-up call) with
 `torch.cuda.max_memory_allocated` and subtract what was already allocated, the weights and the input. This counts live
 tensors rather than the caching allocator's reserve, so it's the working set a call really needs. Everything scales
 linearly with $S$:
@@ -782,7 +827,7 @@ What's satisfying is that every one of these numbers can be accounted for tensor
   normalized input $n$ (32).
 - **`torch.compile`, 256 MiB.** Right after both GEMMs, $n$ (32), $g$ (96) and $u$ (96) are alive together, which is
   224 MiB, and buffer reuse keeps it from going higher. The other 32 MiB shows up at every length, so it isn't an
-  activation. It appears only in the compiled variants, and we haven't tracked down which allocation it is.
+  activation. It appears only in the compiled variants, and I haven't tracked down which allocation it is.
 - **Custom, in place, 96 MiB.** That's just $h$ (96 MiB) plus the row scales (16 KB). $n$, $g$ and $u$ never exist,
   and $y$ is written into $x$.
 - **Custom, out of place, 128 MiB.** $h$ plus the copy of $x$ that becomes $y$. The unfused-norm version adds $n$ on
@@ -793,8 +838,8 @@ prefill, that's memory the KV cache gets to keep.
 
 ## Correctness
 
-Fast is no good if it's wrong, so we check every variant against the same block computed in FP32 (no TF32), using real
-weights and random inputs. We test at $S$ = 96, 200, 1000, 4096 and 8192, which covers the K-split paths and a partial
+Fast is no good if it's wrong, so I check every variant against the same block computed in FP32 (no TF32), using real
+weights and random inputs. I test at $S$ = 96, 200, 1000, 4096 and 8192, which covers the K-split paths and a partial
 last tile. The error is the relative Frobenius norm, both for $y$ and for the MLP's own contribution $y - x$:
 
 | S = 4096 | $y$ | $y - x$ |
@@ -804,12 +849,12 @@ last tile. The error is the relative Frobenius norm, both for $y$ and for the ML
 | custom (folded norm, in place) | 1.69e-3 | 1.66e-2 |
 | custom (unfused norm) | 1.70e-3 | 1.67e-2 |
 
-They agree to two digits at every length we tested. Most of the error in $y - x$ comes from rounding the MLP output and
+They agree to two digits at every length I tested. Most of the error in $y - x$ comes from rounding the MLP output and
 $y$ to bf16, which no implementation can avoid, and the folded norm is, if anything, a hair more accurate than the
 reference rounding order. The test also checks that the in-place variant really does update its input, that the
 out-of-place variant leaves it alone, and that repeated calls are bitwise identical.
 
-# Why we stop at 660 TFLOP/s
+# Why I stop at 660 TFLOP/s
 
 So the tensor cores are busy 90–94% of each kernel's run time, and the whole call hits 660 TFLOP/s. But that's only 78%
 of the 850 TFLOP/s the same GPU reaches when its operands are already in shared memory. Where does the rest go?
@@ -825,17 +870,17 @@ When power is the limit, the math changes. Time becomes energy divided by 700 W,
 into moving data. Microbenchmarks on this GPU give about 0.82 pJ per tensor-core FLOP, about 17 J per TB moved from L2
 into the SMs, and about 79 J per TB of HBM traffic. At $S = 4096$ the block does 1.24 TFLOP (1.01 J), moves 14.5 GB from
 L2 into shared memory (0.25 J), and reads about 1.3 GB from HBM (0.1 J). That adds up to about 1.35 J, or 1.9 ms at
-700 W, which is pretty much exactly the time we measure. Every byte that crosses from L2 into shared memory costs
+700 W, which is pretty much exactly the time I measure. Every byte that crosses from L2 into shared memory costs
 energy, and that energy comes straight out of the tensor cores' clock.
 
 This also changes what "optimizing" means from here on. Better scheduling won't help, because the cycles are nearly all
-used. What would help is moving fewer bytes for the same FLOPs. We tried three ways, and none of them paid off:
+used. What would help is moving fewer bytes for the same FLOPs. I tried three ways, and none of them paid off:
 
 - **Bigger tiles** (192 × 256) need less L2 traffic per FLOP, but they leave room for only 2–3 ring slots, and the
   tensor cores starve.
 - **Multicast**, where pairs of SMs share one copy of each weight slice through Hopper's thread-block clusters, would
-  halve the L2 reads of the weights. In our implementation, multicast delivery topped out at 4–5 TB/s and throughput
-  halved. We suspect this can be done better, but we didn't find how.
+  halve the L2 reads of the weights. In my implementation, multicast delivery topped out at 4–5 TB/s and throughput
+  halved. I suspect this can be done better, but I didn't find how.
 - **Smarter rasterization** already cut HBM reads by a quarter, and by the energy model what's left is worth at most
   about 3%.
 
@@ -851,9 +896,9 @@ that a per-row scale commutes with a matmul, and that Hopper's copy engine can d
 also meant writing a matmul as fast as cuBLAS, out of WGMMA, TMA and a carefully sized pipeline. And after all of that,
 the ceiling turned out to be the power supply. At this point the last few percent are hiding in the bytes, not the FLOPs.
 
-There's one idea we haven't tried yet: launching the 9 µs row-scale kernel with programmatic dependent launch, so it
-overlaps the start of the gate/up kernel. That should be worth about 0.5%, which is about the size of our measurement
-noise. If you try it, let us know.
+There's one idea I haven't tried yet: launching the 9 µs row-scale kernel with programmatic dependent launch, so it
+overlaps the start of the gate/up kernel. That should be worth about 0.5%, which is about the size of my measurement
+noise. If you try it, let me know.
 
 # Reproducing
 

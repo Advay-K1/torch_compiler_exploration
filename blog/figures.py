@@ -177,6 +177,75 @@ def fig_roofline(bt):
     save(fig, "roofline")
 
 
+# ------------------------------------------------------------------ 2b. per-kernel roofline
+def kernel_points():
+    """(label, category, implementation, GFLOP, compulsory MB, µs) for the kernels of one call at S = 4096.
+    µs from the profiler tables (a short burst, before the power cap lowers the clock). Elementwise FLOPs are
+    approximate (operations per element); bytes are each kernel's compulsory HBM reads + writes."""
+    S, MB = 4096, 1e6
+    x, h, W = S * HIDDEN * 2 / MB, S * INTER * 2 / MB, HIDDEN * INTER * 2 / MB
+    G = 2 * S * HIDDEN * INTER / 1e9
+    return [
+        ("cuBLAS GEMM", "gemm", "compile", G, x + W + h, 516.4),
+        ("Triton mm + residual", "gemm", "autotune", G, h + W + 2 * x, 533.1),
+        ("custom gate/up", "gemm", "custom", 2 * G, x + 2 * W + h, 1062.7),
+        ("custom down", "gemm", "custom", G, h + W + 2 * x, 513.8),
+        ("SiLU × up", "silu", "compile", 5 * S * INTER / 1e9, 3 * h, 67.1),
+        ("RMSNorm", "norm", "compile", 4 * S * HIDDEN / 1e9, 2 * x, 22.0),
+        ("residual add", "res", "compile", S * HIDDEN / 1e9, 3 * x, 21.5),
+        ("rms_scale", "norm", "custom", 2 * S * HIDDEN / 1e9, x, 9.2),
+        ("eager neg", "silu", "eager", S * INTER / 1e9, 4 * h, 96.8),
+        ("eager divide", "silu", "eager", S * INTER / 1e9, 6 * h, 139.8),
+    ]
+
+
+def fig_roofline_kernels():
+    import numpy as np
+    from matplotlib.lines import Line2D
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(10.5, 4.2), gridspec_kw={"width_ratios": [1.35, 1], "wspace": 0.35})
+    ai = np.logspace(-1.5, 4, 300)
+    ax.plot(ai, np.minimum(989, ai * 4.8), color=GRAY, lw=1.2)
+    ax.plot(ai, np.minimum(850, ai * 4.3), color=INK2, lw=1.5)
+    ax.text(6, 40, "HBM roof", rotation=36, fontsize=8, color=INK2)
+    ax.text(0.06, 1300, "tensor-core roof: 989 datasheet / 850 measured", fontsize=8, color=INK2)
+    marks = {"eager": "s", "compile": "o", "autotune": "^", "custom": "D"}
+    pts = kernel_points()
+    for lab, cat, impl, gf, mb, us in pts:
+        ax.plot(gf * 1e9 / (mb * 1e6), gf / (us * 1e-6) / 1e3, marks[impl], color=CAT[cat], ms=8, mec="white",
+                mew=1.2, zorder=3)
+    ax.annotate("elementwise and norm kernels:\non the bandwidth roof", (1.0, 3.5), xytext=(1.6, 0.25), fontsize=8,
+                color=INK, arrowprops=dict(arrowstyle="-", color=GRAY, lw=0.8))
+    ax.annotate("matmuls: under the\ncompute roof (right)", (1800, 790), xytext=(40, 4), fontsize=8, color=INK,
+                arrowprops=dict(arrowstyle="-", color=GRAY, lw=0.8))
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlim(0.03, 8000)
+    ax.set_ylim(0.15, 3000)
+    ax.set_xlabel("arithmetic intensity (FLOP per byte of HBM traffic)")
+    ax.set_ylabel("achieved TFLOP/s")
+    ax.grid(True, which="major")
+    ax.set_axisbelow(True)
+    hs = [Line2D([], [], marker=m, ls="", color=INK2, ms=7) for m in marks.values()]
+    ax.legend(hs, ["eager", "torch.compile", "max-autotune", "custom"], loc="center left", bbox_to_anchor=(0, 0.62),
+              fontsize=8)
+    gem = [p for p in pts if p[1] == "gemm"]
+    for k, (lab, cat, impl, gf, mb, us) in enumerate(gem):
+        t = gf / (us * 1e-6) / 1e3
+        bx.barh(k, t, height=0.6, color=C[0] if impl == "custom" else GRAY)
+        bx.text(t - 10, k, f"{t:.0f}", va="center", ha="right", color="white", fontsize=8.5, weight="bold")
+    bx.set_yticks(range(len(gem)))
+    bx.set_yticklabels([g[0] for g in gem])
+    bx.invert_yaxis()
+    for v, lab in [(850, "850"), (989, "989")]:
+        bx.axvline(v, color=INK2 if v == 850 else GRAY, lw=1.2)
+        bx.text(v, -0.75, lab, ha="center", fontsize=8, color=INK2)
+    bx.set_xlim(0, 1050)
+    bx.set_xlabel("TFLOP/s (profiled burst, S = 4096)")
+    bx.tick_params(axis="y", length=0)
+    bx.spines["left"].set_visible(False)
+    save(fig, "roofline_kernels")
+
+
 # ------------------------------------------------------------------ 3. compile stack
 def fig_stack():
     layers = [
@@ -689,6 +758,7 @@ if __name__ == "__main__":
     bt = bench_table()
     fig_block()
     fig_roofline(bt)
+    fig_roofline_kernels()
     fig_stack()
     fig_fusion()
     fig_timeline()
