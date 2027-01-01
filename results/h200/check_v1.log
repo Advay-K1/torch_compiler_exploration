@@ -1,0 +1,11 @@
+torch 2.16.0+cu132 cuda 13.2 | NVIDIA H200 | SMs 132
+extension loaded in 2.6 s
+weights: Qwen3-8B layer 0
+
+== correctness vs FP32 reference (rel. Frobenius error; 'mlp' = y - x, the block's own contribution)
+  S=4096  eager y 1.71e-03 mlp 1.67e-02 | custom y 1.67e-03 mlp 1.64e-02 | custom_nofold y 1.69e-03 mlp 1.65e-02   ok
+  S=1000  eager y 1.71e-03 mlp 1.67e-02 | custom y 1.67e-03 mlp 1.64e-02 | custom_nofold y 1.68e-03 mlp 1.65e-02   ok
+  S=200   eager y 1.71e-03 mlp 1.68e-02 | custom y 1.67e-03 mlp 1.64e-02 | custom_nofold y 1.68e-03 mlp 1.65e-02   ok
+  S=96    eager y 1.71e-03 mlp 1.68e-02 | custom y 1.68e-03 mlp 1.64e-02 | custom_nofold y 1.69e-03 mlp 1.66e-02   ok
+  S=8192  eager y 1.71e-03 mlp 1.67e-02 | custom y 1.67e-03 mlp 1.64e-02 | custom_nofold y 1.69e-03 mlp 1.65e-02   ok
+correctness: PASS

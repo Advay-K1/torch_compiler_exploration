@@ -1,0 +1,176 @@
+; ModuleID = 'LLVMDialectModule'
+source_filename = "LLVMDialectModule"
+target datalayout = "e-p3:32:32-p4:32:32-p5:32:32-p6:32:32-p7:32:32-p101:32:32-i64:64-i128:128-i256:256-v16:16-v32:32-n16:32:64"
+
+@.str = private unnamed_addr constant [11 x i8] c"__CUDA_FTZ\00", align 1
+
+; Function Attrs: nounwind
+define ptx_kernel void @triton_poi_fused__to_copy__unsafe_view_add_div_exp_mul_neg_1(ptr addrspace(1) %0, ptr addrspace(1) %1, i32 %2, ptr addrspace(1) nofree readnone captures(none) %3, ptr addrspace(1) nofree readnone captures(none) %4) local_unnamed_addr #0 !dbg !6 {
+  %6 = tail call i32 @llvm.nvvm.read.ptx.sreg.ctaid.x(), !dbg !12
+  %7 = shl i32 %6, 9, !dbg !12
+  %8 = tail call i32 @llvm.nvvm.read.ptx.sreg.tid.x(), !dbg !13
+  %9 = shl nuw nsw i32 %8, 1, !dbg !13
+  %10 = and i32 %9, 510, !dbg !13
+  %11 = or disjoint i32 %10, %7, !dbg !14
+  %12 = sext i32 %11 to i64, !dbg !15
+  %13 = getelementptr [2 x i8], ptr addrspace(1) %0, i64 %12, !dbg !15
+  %14 = tail call i32 asm sideeffect "mov.u32 $0, 0x0;\0A\09ld.global.b32 { $0 }, [ $1 + 0 ];", "=r,l"(ptr addrspace(1) %13) #6, !dbg !16
+  %15 = bitcast i32 %14 to <2 x bfloat>, !dbg !16
+  %16 = extractelement <2 x bfloat> %15, i64 0, !dbg !16
+  %17 = extractelement <2 x bfloat> %15, i64 1, !dbg !16
+  %18 = fpext bfloat %16 to float, !dbg !16
+  %19 = fpext bfloat %17 to float, !dbg !16
+  %20 = getelementptr [2 x i8], ptr addrspace(1) %1, i64 %12, !dbg !17
+  %21 = tail call i32 asm sideeffect "mov.u32 $0, 0x0;\0A\09ld.global.b32 { $0 }, [ $1 + 0 ];", "=r,l"(ptr addrspace(1) %20) #6, !dbg !18
+  %22 = bitcast i32 %21 to <2 x bfloat>, !dbg !18
+  %23 = fneg float %18, !dbg !19
+  %24 = fneg float %19, !dbg !19
+  %25 = tail call i32 @__nvvm_reflect(ptr nonnull @.str) #6, !dbg !20
+  %.not.i = icmp eq i32 %25, 0, !dbg !20
+  %26 = tail call float @llvm.nvvm.fma.rn.ftz.f(float %23, float 5.724980e-03, float 5.000000e-01) #6, !dbg !20
+  %27 = tail call float @llvm.nvvm.fma.rn.f(float %23, float 5.724980e-03, float 5.000000e-01) #6, !dbg !20
+  %.02.i = select i1 %.not.i, float %27, float %26, !dbg !20
+  %28 = tail call i32 @__nvvm_reflect(ptr nonnull @.str) #6, !dbg !20
+  %.not1.i = icmp eq i32 %28, 0, !dbg !20
+  %29 = tail call float @llvm.nvvm.saturate.ftz.f(float %.02.i) #6, !dbg !20
+  %30 = tail call float @llvm.nvvm.saturate.f(float %.02.i) #6, !dbg !20
+  %.03.i = select i1 %.not1.i, float %30, float %29, !dbg !20
+  %31 = tail call i32 @__nvvm_reflect(ptr nonnull @.str) #6, !dbg !20
+  %.not2.i = icmp eq i32 %31, 0, !dbg !20
+  %32 = tail call float @llvm.nvvm.fma.rm.ftz.f(float %.03.i, float 2.520000e+02, float f0x4B400001) #6, !dbg !20
+  %33 = tail call float @llvm.nvvm.fma.rm.f(float %.03.i, float 2.520000e+02, float f0x4B400001) #6, !dbg !20
+  %.04.i = select i1 %.not2.i, float %33, float %32, !dbg !20
+  %34 = fadd float %.04.i, f0xCB40007F, !dbg !20
+  %35 = fneg float %34, !dbg !20
+  %36 = tail call i32 @__nvvm_reflect(ptr nonnull @.str) #6, !dbg !20
+  %.not3.i = icmp eq i32 %36, 0, !dbg !20
+  %37 = tail call float @llvm.nvvm.fma.rn.ftz.f(float %23, float f0x3FB8AA3B, float %35) #6, !dbg !20
+  %38 = tail call float @llvm.nvvm.fma.rn.f(float %23, float f0x3FB8AA3B, float %35) #6, !dbg !20
+  %.0.i = select i1 %.not3.i, float %38, float %37, !dbg !20
+  %39 = tail call i32 @__nvvm_reflect(ptr nonnull @.str) #6, !dbg !20
+  %.not4.i = icmp eq i32 %39, 0, !dbg !20
+  %40 = tail call float @llvm.nvvm.fma.rn.ftz.f(float %23, float f0x32A57060, float %.0.i) #6, !dbg !20
+  %41 = tail call float @llvm.nvvm.fma.rn.f(float %23, float f0x32A57060, float %.0.i) #6, !dbg !20
+  %.01.i = select i1 %.not4.i, float %41, float %40, !dbg !20
+  %42 = bitcast float %.04.i to i32, !dbg !20
+  %43 = shl i32 %42, 23, !dbg !20
+  %44 = bitcast i32 %43 to float, !dbg !20
+  %45 = tail call float @llvm.nvvm.ex2.approx.ftz.f32(float %.01.i), !dbg !20
+  %46 = fmul float %45, %44, !dbg !20
+  %47 = tail call i32 @__nvvm_reflect(ptr nonnull @.str) #6, !dbg !20
+  %.not.i1 = icmp eq i32 %47, 0, !dbg !20
+  %48 = tail call float @llvm.nvvm.fma.rn.ftz.f(float %24, float 5.724980e-03, float 5.000000e-01) #6, !dbg !20
+  %49 = tail call float @llvm.nvvm.fma.rn.f(float %24, float 5.724980e-03, float 5.000000e-01) #6, !dbg !20
+  %.02.i2 = select i1 %.not.i1, float %49, float %48, !dbg !20
+  %50 = tail call i32 @__nvvm_reflect(ptr nonnull @.str) #6, !dbg !20
+  %.not1.i3 = icmp eq i32 %50, 0, !dbg !20
+  %51 = tail call float @llvm.nvvm.saturate.ftz.f(float %.02.i2) #6, !dbg !20
+  %52 = tail call float @llvm.nvvm.saturate.f(float %.02.i2) #6, !dbg !20
+  %.03.i4 = select i1 %.not1.i3, float %52, float %51, !dbg !20
+  %53 = tail call i32 @__nvvm_reflect(ptr nonnull @.str) #6, !dbg !20
+  %.not2.i5 = icmp eq i32 %53, 0, !dbg !20
+  %54 = tail call float @llvm.nvvm.fma.rm.ftz.f(float %.03.i4, float 2.520000e+02, float f0x4B400001) #6, !dbg !20
+  %55 = tail call float @llvm.nvvm.fma.rm.f(float %.03.i4, float 2.520000e+02, float f0x4B400001) #6, !dbg !20
+  %.04.i6 = select i1 %.not2.i5, float %55, float %54, !dbg !20
+  %56 = fadd float %.04.i6, f0xCB40007F, !dbg !20
+  %57 = fneg float %56, !dbg !20
+  %58 = tail call i32 @__nvvm_reflect(ptr nonnull @.str) #6, !dbg !20
+  %.not3.i7 = icmp eq i32 %58, 0, !dbg !20
+  %59 = tail call float @llvm.nvvm.fma.rn.ftz.f(float %24, float f0x3FB8AA3B, float %57) #6, !dbg !20
+  %60 = tail call float @llvm.nvvm.fma.rn.f(float %24, float f0x3FB8AA3B, float %57) #6, !dbg !20
+  %.0.i8 = select i1 %.not3.i7, float %60, float %59, !dbg !20
+  %61 = tail call i32 @__nvvm_reflect(ptr nonnull @.str) #6, !dbg !20
+  %.not4.i9 = icmp eq i32 %61, 0, !dbg !20
+  %62 = tail call float @llvm.nvvm.fma.rn.ftz.f(float %24, float f0x32A57060, float %.0.i8) #6, !dbg !20
+  %63 = tail call float @llvm.nvvm.fma.rn.f(float %24, float f0x32A57060, float %.0.i8) #6, !dbg !20
+  %.01.i10 = select i1 %.not4.i9, float %63, float %62, !dbg !20
+  %64 = bitcast float %.04.i6 to i32, !dbg !20
+  %65 = shl i32 %64, 23, !dbg !20
+  %66 = bitcast i32 %65 to float, !dbg !20
+  %67 = tail call float @llvm.nvvm.ex2.approx.ftz.f32(float %.01.i10), !dbg !20
+  %68 = fmul float %67, %66, !dbg !20
+  %69 = fadd float %46, 1.000000e+00, !dbg !21
+  %70 = fadd float %68, 1.000000e+00, !dbg !21
+  %71 = tail call float @llvm.nvvm.div.full(float %18, float %69), !dbg !22
+  %72 = tail call float @llvm.nvvm.div.full(float %19, float %70), !dbg !22
+  %73 = fpext <2 x bfloat> %22 to <2 x float>, !dbg !18
+  %74 = insertelement <2 x float> poison, float %71, i64 0, !dbg !23
+  %75 = insertelement <2 x float> %74, float %72, i64 1, !dbg !23
+  %76 = fmul <2 x float> %75, %73, !dbg !23
+  %77 = fptrunc <2 x float> %76 to <2 x bfloat>, !dbg !24
+  %78 = bitcast <2 x bfloat> %77 to i32, !dbg !24
+  tail call void asm sideeffect "st.global.b32 [ $1 + 0 ], { $0 };", "r,l"(i32 %78, ptr addrspace(1) %13) #6, !dbg !24
+  ret void, !dbg !25
+}
+
+; Function Attrs: mustprogress nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare noundef range(i32 0, 2147483647) i32 @llvm.nvvm.read.ptx.sreg.ctaid.x() #1
+
+; Function Attrs: mustprogress nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare noundef range(i32 0, 1024) i32 @llvm.nvvm.read.ptx.sreg.tid.x() #1
+
+; Function Attrs: mustprogress nocallback nocreateundeforpoison nofree nosync nounwind willreturn memory(none)
+declare float @llvm.nvvm.div.full(float, float) #2
+
+declare i32 @__nvvm_reflect(ptr) local_unnamed_addr #3
+
+; Function Attrs: mustprogress nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare float @llvm.nvvm.fma.rn.ftz.f(float, float, float) #4
+
+; Function Attrs: mustprogress nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare float @llvm.nvvm.fma.rn.f(float, float, float) #4
+
+; Function Attrs: mustprogress nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare float @llvm.nvvm.saturate.ftz.f(float) #4
+
+; Function Attrs: mustprogress nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare float @llvm.nvvm.saturate.f(float) #4
+
+; Function Attrs: mustprogress nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare float @llvm.nvvm.fma.rm.ftz.f(float, float, float) #4
+
+; Function Attrs: mustprogress nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none)
+declare float @llvm.nvvm.fma.rm.f(float, float, float) #4
+
+; Function Attrs: mustprogress nocallback nofree nosync nounwind willreturn memory(none)
+declare float @llvm.nvvm.ex2.approx.ftz.f32(float) #5
+
+attributes #0 = { nounwind "nvvm.reqntid"="256" }
+attributes #1 = { mustprogress nocallback nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #2 = { mustprogress nocallback nocreateundeforpoison nofree nosync nounwind willreturn memory(none) }
+attributes #3 = { "disable-tail-calls"="false" "frame-pointer"="all" "less-precise-fpmad"="false" "no-infs-fp-math"="false" "no-nans-fp-math"="false" "stack-protector-buffer-size"="8" "unsafe-fp-math"="false" "use-soft-float"="false" }
+attributes #4 = { mustprogress nocallback nocreateundeforpoison nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #5 = { mustprogress nocallback nofree nosync nounwind willreturn memory(none) }
+attributes #6 = { nounwind }
+
+!llvm.dbg.cu = !{!0}
+!llvm.module.flags = !{!2, !3}
+!llvm.ident = !{!4}
+!nvvmir.version = !{!5}
+
+!0 = distinct !DICompileUnit(language: DW_LANG_C, file: !1, producer: "triton", isOptimized: true, runtimeVersion: 0, emissionKind: LineTablesOnly)
+!1 = !DIFile(filename: "ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py", directory: "/u/akadam2/torch_compiler_exploration/results/h200/inductor_default/cache/tmpm5wf67m8/kf")
+!2 = !{i32 2, !"Debug Info Version", i32 3}
+!3 = !{i32 4, !"nvvm-reflect-ftz", i32 1}
+!4 = !{!"clang version 3.8.0 (tags/RELEASE_380/final)"}
+!5 = !{i32 2, i32 0}
+!6 = distinct !DISubprogram(name: "triton_poi_fused__to_copy__unsafe_view_add_div_exp_mul_neg_1", linkageName: "triton_poi_fused__to_copy__unsafe_view_add_div_exp_mul_neg_1", scope: !1, file: !1, line: 18, type: !7, scopeLine: 18, spFlags: DISPFlagDefinition | DISPFlagOptimized, unit: !0)
+!7 = !DISubroutineType(cc: DW_CC_normal, types: !8)
+!8 = !{null, !9, !9, !11, !9, !9}
+!9 = !DIDerivedType(tag: DW_TAG_pointer_type, name: "pointer", baseType: !10, size: 64, dwarfAddressSpace: 1)
+!10 = !DIBasicType(name: "unknown_type", encoding: DW_ATE_signed)
+!11 = !DIBasicType(name: "int", size: 32, encoding: DW_ATE_signed)
+!12 = !DILocation(line: 20, column: 15, scope: !6)
+!13 = !DILocation(line: 21, column: 24, scope: !6)
+!14 = !DILocation(line: 21, column: 14, scope: !6)
+!15 = !DILocation(line: 24, column: 20, scope: !6)
+!16 = !DILocation(line: 24, column: 12, scope: !6)
+!17 = !DILocation(line: 25, column: 20, scope: !6)
+!18 = !DILocation(line: 25, column: 12, scope: !6)
+!19 = !DILocation(line: 27, column: 12, scope: !6)
+!20 = !DILocation(line: 28, column: 12, scope: !6)
+!21 = !DILocation(line: 30, column: 12, scope: !6)
+!22 = !DILocation(line: 31, column: 13, scope: !6)
+!23 = !DILocation(line: 33, column: 12, scope: !6)
+!24 = !DILocation(line: 34, column: 5, scope: !6)
+!25 = !DILocation(line: 18, column: 1, scope: !6)

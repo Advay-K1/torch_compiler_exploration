@@ -1,0 +1,7 @@
+--- compile
+calls    avg us           grid         block regs   smem  kernel
+    3     516.4     [2, 66, 1]   [384, 1, 1]  168 213196  nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+    1      67.1  [49152, 1, 1]   [128, 1, 1]   32      0  triton_poi_fused__to_copy__unsafe_view_add_div_exp_mul_neg_1
+    1      22.0   [4096, 1, 1]   [512, 1, 1]   25     64  triton_red_fused__to_copy_add_div_mul_sqrt_sum_0
+    1      21.5  [16384, 1, 1]   [128, 1, 1]   18      0  triton_poi_fused__unsafe_view_add_2
+launches/call 6   GPU busy/call 1.660 ms

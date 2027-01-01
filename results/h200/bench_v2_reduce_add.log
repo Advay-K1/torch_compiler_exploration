@@ -1,0 +1,123 @@
+torch 2.16.0+cu132 cuda 13.2 | NVIDIA H200 | SMs 132
+extension loaded in 0.2 s
+weights: Qwen3-8B layer 0
+
+== timing: ms per block call, back-to-back, median of rounds (TFLOP/s counts the 3 GEMMs: 6*S*4096*12288)
+  S=1024: setup+compile 6 s
+    eager             0.699 ms   442.7 TFLOP/s   (spread 0.1%)
+    compile           0.512 ms   604.3 TFLOP/s   (spread 0.1%)
+    cublas_gemms      0.484 ms   638.6 TFLOP/s   (spread 0.3%)
+    custom            0.481 ms   643.2 TFLOP/s   (spread 0.4%)
+    custom_nofold     0.488 ms   634.0 TFLOP/s   (spread 0.0%)
+    custom_inplace    0.469 ms   660.0 TFLOP/s   (spread 0.2%)
+  S=2048: setup+compile 0 s
+    eager             1.363 ms   453.6 TFLOP/s   (spread 0.4%)
+    compile           1.005 ms   615.4 TFLOP/s   (spread 0.9%)
+    cublas_gemms      0.954 ms   648.6 TFLOP/s   (spread 0.3%)
+    custom            0.956 ms   647.2 TFLOP/s   (spread 0.1%)
+    custom_nofold     0.960 ms   644.1 TFLOP/s   (spread 0.3%)
+    custom_inplace    0.933 ms   662.6 TFLOP/s   (spread 0.7%)
+  S=4096: setup+compile 0 s
+    eager             2.690 ms   459.9 TFLOP/s   (spread 0.7%)
+    compile           1.994 ms   620.3 TFLOP/s   (spread 0.9%)
+    autotune          1.998 ms   619.0 TFLOP/s   (spread 0.2%)
+    cublas_gemms      1.897 ms   652.0 TFLOP/s   (spread 0.1%)
+    custom            1.932 ms   640.2 TFLOP/s   (spread 0.1%)
+    custom_nofold     1.933 ms   639.9 TFLOP/s   (spread 0.1%)
+    custom_inplace    1.874 ms   660.0 TFLOP/s   (spread 1.7%)
+  S=8192: setup+compile 0 s
+    eager             5.324 ms   464.7 TFLOP/s   (spread 0.1%)
+    compile           3.965 ms   623.9 TFLOP/s   (spread 0.8%)
+    autotune          3.956 ms   625.4 TFLOP/s   (spread 0.1%)
+    cublas_gemms      3.767 ms   656.7 TFLOP/s   (spread 0.3%)
+    custom            3.877 ms   638.1 TFLOP/s   (spread 0.2%)
+    custom_nofold     3.876 ms   638.2 TFLOP/s   (spread 0.3%)
+    custom_inplace    3.799 ms   651.3 TFLOP/s   (spread 2.4%)
+  S=16384: setup+compile 0 s
+    eager            10.643 ms   464.9 TFLOP/s   (spread 0.1%)
+    compile           7.951 ms   622.3 TFLOP/s   (spread 0.8%)
+    cublas_gemms      7.574 ms   653.3 TFLOP/s   (spread 0.2%)
+    custom            7.664 ms   645.6 TFLOP/s   (spread 0.2%)
+    custom_nofold     7.683 ms   644.0 TFLOP/s   (spread 0.2%)
+    custom_inplace    7.606 ms   650.5 TFLOP/s   (spread 1.0%)
+
+  summary (ms):  S | eager | compile | autotune | cublas_gemms | custom | custom_inplace | custom_nofold
+    1024 | 0.699 | 0.512 | - | 0.484 | 0.481 | 0.469 | 0.488
+    2048 | 1.363 | 1.005 | - | 0.954 | 0.956 | 0.933 | 0.960
+    4096 | 2.690 | 1.994 | 1.998 | 1.897 | 1.932 | 1.874 | 1.933
+    8192 | 5.324 | 3.965 | 3.956 | 3.767 | 3.877 | 3.799 | 3.876
+   16384 | 10.643 | 7.951 | - | 7.574 | 7.664 | 7.606 | 7.683
+torch 2.16.0+cu132 cuda 13.2 | NVIDIA H200 | SMs 132
+extension loaded in 3.3 s
+weights: Qwen3-8B layer 0
+
+== kernels launched per block call (S=4096)
+--- eager
+calls    avg us           grid         block regs   smem  kernel
+    3     515.3     [2, 66, 1]   [384, 1, 1]  168 213196  nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+    1     139.8  [49152, 1, 1]   [128, 1, 1]   40      0  void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::DivFunctor<float> >, std
+    1      96.8  [49152, 1, 1]   [128, 1, 1]   32      0  void at::native::vectorized_elementwise_kernel<4, at::native::neg_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#7}
+    2      48.3  [16384, 1, 1]   [128, 1, 1]   32      0  void at::native::vectorized_elementwise_kernel<4, at::native::converting_copy_kernel_cuda<c10::BFloat16, float>(at::TensorIteratorBase&)::{lambda(c10:
+    2      48.2      [4, 1, 1]   [128, 1, 1]   32      0  void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctorOnSelf_add<float>, std::array<char*, 2ul>, false>(int, at::native::CUDAFuncto
+    1      96.0  [49152, 1, 1]   [128, 1, 1]   32      0  void at::native::vectorized_elementwise_kernel<4, at::native::exp_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}
+    2      47.9  [16384, 1, 1]   [128, 1, 1]   32      0  void at::native::vectorized_elementwise_kernel<8, at::native::converting_copy_kernel_cuda<float, c10::BFloat16>(at::TensorIteratorBase&)::{lambda(floa
+    1      67.8  [49152, 1, 1]   [128, 1, 1]   40      0  void at::native::vectorized_elementwise_kernel<8, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::
+    1      52.7  [65536, 1, 1]   [128, 1, 1]   19      0  void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_inter
+    1      44.1  [32768, 1, 1]   [128, 1, 1]   18      0  void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, 
+    1      34.3  [16384, 1, 1]   [128, 1, 1]   32      0  void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std
+    1      26.0    [256, 1, 1]   [32, 16, 1]   32     16  void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::ope
+    1      22.3  [16384, 1, 1]   [128, 1, 1]   34      0  void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunc
+    1       1.2      [4, 1, 1]   [128, 1, 1]   32      0  void at::native::vectorized_elementwise_kernel<4, at::native::sqrt_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2
+    1       1.1      [4, 1, 1]   [128, 1, 1]   32      0  void at::native::vectorized_elementwise_kernel<4, at::native::BUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std
+launches/call 20   GPU busy/call 2.417 ms
+--- compile
+calls    avg us           grid         block regs   smem  kernel
+    3     516.4     [2, 66, 1]   [384, 1, 1]  168 213196  nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+    1      67.1  [49152, 1, 1]   [128, 1, 1]   32      0  triton_poi_fused__to_copy__unsafe_view_add_div_exp_mul_neg_1
+    1      22.0   [4096, 1, 1]   [512, 1, 1]   25     64  triton_red_fused__to_copy_add_div_mul_sqrt_sum_0
+    1      21.5  [16384, 1, 1]   [128, 1, 1]   18      0  triton_poi_fused__unsafe_view_add_2
+launches/call 6   GPU busy/call 1.660 ms
+--- autotune
+calls    avg us           grid         block regs   smem  kernel
+    2     519.8     [2, 66, 1]   [384, 1, 1]  168 213196  nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+    1     533.1    [512, 1, 1]   [256, 1, 1]  171 196608  triton_tem_fused__to_copy__unsafe_view_add_div_exp_mm_mul_neg_t_view_2
+    1      67.3  [49152, 1, 1]   [128, 1, 1]   32      0  triton_poi_fused__to_copy__unsafe_view_add_div_exp_mul_neg_1
+    1      17.1   [2048, 1, 1]   [256, 1, 1]   32     64  triton_red_fused__to_copy_add_div_mul_sqrt_sum_0
+launches/call 5   GPU busy/call 1.657 ms
+--- custom
+calls    avg us           grid         block regs   smem  kernel
+    1    1062.7    [132, 1, 1]   [256, 1, 1]  255 229424  void (anonymous namespace)::mlp_kernel<((anonymous namespace)::Phase)0, 1, true, false>((anonymous namespace)::Args)
+    1     513.8    [132, 1, 1]   [256, 1, 1]  163 229424  void (anonymous namespace)::mlp_kernel<((anonymous namespace)::Phase)1, 1, true, false>((anonymous namespace)::Args)
+    1      10.3    [512, 1, 1]   [256, 1, 1]   32      0  (anonymous namespace)::rms_scale_kernel(__nv_bfloat16 const*, float*, int, float)
+launches/call 3   GPU busy/call 1.587 ms
+--- custom_nofold
+calls    avg us           grid         block regs   smem  kernel
+    1    1058.8    [132, 1, 1]   [256, 1, 1]  255 229424  void (anonymous namespace)::mlp_kernel<((anonymous namespace)::Phase)0, 1, false, false>((anonymous namespace)::Args)
+    1     513.6    [132, 1, 1]   [256, 1, 1]  163 229424  void (anonymous namespace)::mlp_kernel<((anonymous namespace)::Phase)1, 1, true, false>((anonymous namespace)::Args)
+    1      22.6    [512, 1, 1]   [256, 1, 1]   32      0  (anonymous namespace)::rmsnorm_kernel(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, int, float)
+launches/call 3   GPU busy/call 1.595 ms
+--- custom_inplace
+calls    avg us           grid         block regs   smem  kernel
+    1    1065.9    [132, 1, 1]   [256, 1, 1]  255 229424  void (anonymous namespace)::mlp_kernel<((anonymous namespace)::Phase)0, 1, true, false>((anonymous namespace)::Args)
+    1     514.1    [132, 1, 1]   [256, 1, 1]  163 229424  void (anonymous namespace)::mlp_kernel<((anonymous namespace)::Phase)1, 1, true, false>((anonymous namespace)::Args)
+    1       9.2    [512, 1, 1]   [256, 1, 1]   32      0  (anonymous namespace)::rms_scale_kernel(__nv_bfloat16 const*, float*, int, float)
+launches/call 3   GPU busy/call 1.589 ms
+torch 2.16.0+cu132 cuda 13.2 | NVIDIA H200 | SMs 132
+extension loaded in 0.2 s
+weights: Qwen3-8B layer 0
+
+== custom kernel cycle counters (per warpgroup, averaged): tile efficiency, time waiting on loads, epilogue
+  S=1024   gate+up  split 1 on 132 SMs: avg    413867 max    429687 clk | ideal    381300 = 88.7% of max | load wait 31.8% | epilogue  4.3%
+  S=1024   down     split 1 on 128 SMs: avg    204088 max    205084 clk | ideal    190650 = 93.0% of max | load wait 31.3% | epilogue  0.8%
+  S=4096   gate+up  split 1 on 132 SMs: avg   1644001 max   1712270 clk | ideal   1525201 = 89.1% of max | load wait 33.6% | epilogue  4.4%
+  S=4096   down     split 1 on 132 SMs: avg    784035 max    816576 clk | ideal    762601 = 93.4% of max | load wait 33.5% | epilogue  1.0%
+  S=16384  gate+up  split 1 on 132 SMs: avg   6567401 max   6669341 clk | ideal   6100806 = 91.5% of max | load wait 33.6% | epilogue  4.4%
+  S=16384  down     split 1 on 132 SMs: avg   3124876 max   3251113 clk | ideal   3050403 = 93.8% of max | load wait 33.8% | epilogue  1.0%
+S=4096   norm+res (shipped)             1.901 ms  gate+up eff 90.0%  down eff 93.9%  down epilogue  1.0%
+S=4096   norm only                      1.899 ms  gate+up eff 90.0%  down eff 94.0%  down epilogue  0.9%
+S=4096   res only                       1.888 ms  gate+up eff 91.2%  down eff 93.9%  down epilogue  1.0%
+S=4096   neither (= Dec 14 kernel)      1.889 ms  gate+up eff 91.1%  down eff 94.0%  down epilogue  0.9%
+S=16384  norm+res (shipped)             7.559 ms  gate+up eff 91.8%  down eff 94.2%  down epilogue  1.0%
+S=16384  norm only                      7.560 ms  gate+up eff 91.7%  down eff 94.3%  down epilogue  1.0%
+S=16384  res only                       7.503 ms  gate+up eff 92.8%  down eff 94.1%  down epilogue  1.0%
+S=16384  neither (= Dec 14 kernel)      7.507 ms  gate+up eff 92.8%  down eff 94.2%  down epilogue  1.0%

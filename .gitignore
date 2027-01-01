@@ -1,0 +1,5 @@
+cuda_mlp/build/
+__pycache__/
+logs/
+results/**/cache/
+results/**/debug/
