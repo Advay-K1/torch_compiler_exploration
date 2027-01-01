@@ -1,0 +1,32 @@
+{
+ "1024": {
+  "eager": 176.0,
+  "compile": 88.0,
+  "custom": 32.00439453125,
+  "custom_inplace": 24.00439453125,
+  "custom_nofold": 40.00048828125
+ },
+ "4096": {
+  "eager": 704.0,
+  "compile": 256.0,
+  "custom": 128.01611328125,
+  "custom_inplace": 96.01611328125,
+  "custom_nofold": 160.00048828125,
+  "autotune": 256.0
+ },
+ "8192": {
+  "eager": 1408.0,
+  "compile": 480.0,
+  "custom": 256.03173828125,
+  "custom_inplace": 192.03173828125,
+  "custom_nofold": 320.00048828125,
+  "autotune": 480.0
+ },
+ "16384": {
+  "eager": 2816.0,
+  "compile": 928.0,
+  "custom": 512.06298828125,
+  "custom_inplace": 384.06298828125,
+  "custom_nofold": 640.00048828125
+ }
+}

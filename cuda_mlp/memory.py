@@ -1,4 +1,4 @@
-"""Peak GPU memory of one MLP-block call, per variant and prompt length.
+"""Correctness check, then peak GPU memory of one MLP-block call, per variant and prompt length.
 
     python -m cuda_mlp.memory [--out results/h200/memory.json]
 
@@ -15,7 +15,7 @@ import torch
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from cuda_mlp.bench import make_block, make_x, log  # noqa: E402
+from cuda_mlp.bench import check, make_block, make_x, log  # noqa: E402
 from cuda_mlp.qwen3_mlp import FusedMLPBlock  # noqa: E402
 
 MB = 1 << 20
@@ -42,6 +42,7 @@ def main():
     a = ap.parse_args()
     block, src = make_block()
     log(f"weights: {src}")
+    check(block)                           # correctness of every variant first (recorded with the numbers)
     variants = {
         "eager": block,
         "compile": torch.compile(block, dynamic=False),

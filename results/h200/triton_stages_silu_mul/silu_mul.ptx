@@ -16,10 +16,10 @@
 	.param .u64 .ptr .global .align 1 triton_poi_fused__to_copy__unsafe_view_add_div_exp_mul_neg_1_param_3,
 	.param .u64 .ptr .global .align 1 triton_poi_fused__to_copy__unsafe_view_add_div_exp_mul_neg_1_param_4
 )
-.reqntid 256
+.reqntid 128
 {
-	.reg .b16 	%rs<5>;
-	.reg .b32 	%r<46>;
+	.reg .b16 	%rs<17>;
+	.reg .b32 	%r<145>;
 	.reg .b64 	%rd<6>;
 	.loc	1 18 0                          // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:18:0
 $L__func_begin0:
@@ -30,84 +30,204 @@ $L__func_begin0:
 	ld.param.b64 	%rd4, [triton_poi_fused__to_copy__unsafe_view_add_div_exp_mul_neg_1_param_1];
 $L__tmp0:
 	.loc	1 20 15                         // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:20:15
-	mov.u32 	%r4, %ctaid.x;
-	shl.b32 	%r5, %r4, 9;
+	mov.u32 	%r13, %ctaid.x;
+	shl.b32 	%r14, %r13, 10;
 	.loc	1 21 24                         // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:21:24
-	mov.u32 	%r6, %tid.x;
-	shl.b32 	%r7, %r6, 1;
-	and.b32 	%r8, %r7, 510;
+	mov.u32 	%r15, %tid.x;
+	shl.b32 	%r16, %r15, 3;
+	and.b32 	%r17, %r16, 1016;
 	.loc	1 21 14                         // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:21:14
-	or.b32 	%r9, %r8, %r5;
+	or.b32 	%r18, %r17, %r14;
 	.loc	1 24 20                         // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:24:20
-	mul.wide.s32 	%rd5, %r9, 2;
+	mul.wide.s32 	%rd5, %r18, 2;
 	add.s64 	%rd1, %rd3, %rd5;
 	.loc	1 24 12                         // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:24:12
 	// begin inline asm
 	.loc	1 24 12                         // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:24:12
 	mov.u32 %r1, 0x0;
 	.loc	1 25 12                         // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:25:12
-	ld.global.b32 { %r1 }, [ %rd1 + 0 ];
+	mov.u32 %r2, 0x0;
+	.loc	1 26 12                         // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:26:12
+	mov.u32 %r3, 0x0;
+	.loc	1 27 12                         // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:27:12
+	mov.u32 %r4, 0x0;
+	.loc	1 28 12                         // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:28:12
+	ld.global.v4.b32 { %r1, %r2, %r3, %r4 }, [ %rd1 + 0 ];
 
 	// end inline asm
 	mov.b32 	{%rs1, %rs2}, %r1;
-	cvt.f32.bf16 	%r10, %rs1;
-	cvt.f32.bf16 	%r11, %rs2;
+	mov.b32 	{%rs3, %rs4}, %r2;
+	mov.b32 	{%rs5, %rs6}, %r3;
+	mov.b32 	{%rs7, %rs8}, %r4;
+	cvt.f32.bf16 	%r19, %rs1;
+	cvt.f32.bf16 	%r20, %rs2;
+	cvt.f32.bf16 	%r21, %rs3;
+	cvt.f32.bf16 	%r22, %rs4;
+	cvt.f32.bf16 	%r23, %rs5;
+	cvt.f32.bf16 	%r24, %rs6;
+	cvt.f32.bf16 	%r25, %rs7;
+	cvt.f32.bf16 	%r26, %rs8;
 	.loc	1 25 20                         // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:25:20
 	add.s64 	%rd2, %rd4, %rd5;
 	.loc	1 25 12                         // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:25:12
 	// begin inline asm
 	.loc	1 25 12                         // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:25:12
-	mov.u32 %r2, 0x0;
+	mov.u32 %r5, 0x0;
 	.loc	1 26 12                         // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:26:12
-	ld.global.b32 { %r2 }, [ %rd2 + 0 ];
+	mov.u32 %r6, 0x0;
+	.loc	1 27 12                         // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:27:12
+	mov.u32 %r7, 0x0;
+	.loc	1 28 12                         // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:28:12
+	mov.u32 %r8, 0x0;
+	.loc	1 29 12                         // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:29:12
+	ld.global.v4.b32 { %r5, %r6, %r7, %r8 }, [ %rd2 + 0 ];
 
 	// end inline asm
 	.loc	1 27 12                         // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:27:12
-	neg.f32 	%r12, %r10;
-	neg.f32 	%r13, %r11;
-	mov.b32 	%r14, 0f3F000000;
-	mov.b32 	%r15, 0f3BBB989D;
+	neg.f32 	%r27, %r19;
+	neg.f32 	%r28, %r20;
+	neg.f32 	%r29, %r21;
+	neg.f32 	%r30, %r22;
+	neg.f32 	%r31, %r23;
+	neg.f32 	%r32, %r24;
+	neg.f32 	%r33, %r25;
+	neg.f32 	%r34, %r26;
+	mov.b32 	%r35, 0f3F000000;
+	mov.b32 	%r36, 0f3BBB989D;
 	.loc	1 28 12                         // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:28:12
-	fma.rn.ftz.f32 	%r16, %r12, %r15, %r14;
-	cvt.ftz.sat.f32.f32 	%r17, %r16;
-	mov.b32 	%r18, 0f4B400001;
-	mov.b32 	%r19, 0f437C0000;
-	fma.rm.ftz.f32 	%r20, %r17, %r19, %r18;
-	add.f32 	%r21, %r20, 0fCB40007F;
-	neg.f32 	%r22, %r21;
-	mov.b32 	%r23, 0f3FB8AA3B;
-	fma.rn.ftz.f32 	%r24, %r12, %r23, %r22;
-	mov.b32 	%r25, 0f32A57060;
-	fma.rn.ftz.f32 	%r26, %r12, %r25, %r24;
-	shl.b32 	%r27, %r20, 23;
-	ex2.approx.ftz.f32 	%r28, %r26;
-	fma.rn.ftz.f32 	%r29, %r13, %r15, %r14;
-	cvt.ftz.sat.f32.f32 	%r30, %r29;
-	fma.rm.ftz.f32 	%r31, %r30, %r19, %r18;
-	add.f32 	%r32, %r31, 0fCB40007F;
-	neg.f32 	%r33, %r32;
-	fma.rn.ftz.f32 	%r34, %r13, %r23, %r33;
-	fma.rn.ftz.f32 	%r35, %r13, %r25, %r34;
-	shl.b32 	%r36, %r31, 23;
-	ex2.approx.ftz.f32 	%r37, %r35;
+	fma.rn.ftz.f32 	%r37, %r27, %r36, %r35;
+	fma.rn.ftz.f32 	%r38, %r28, %r36, %r35;
+	fma.rn.ftz.f32 	%r39, %r29, %r36, %r35;
+	fma.rn.ftz.f32 	%r40, %r30, %r36, %r35;
+	fma.rn.ftz.f32 	%r41, %r31, %r36, %r35;
+	fma.rn.ftz.f32 	%r42, %r32, %r36, %r35;
+	fma.rn.ftz.f32 	%r43, %r33, %r36, %r35;
+	fma.rn.ftz.f32 	%r44, %r34, %r36, %r35;
+	cvt.ftz.sat.f32.f32 	%r45, %r37;
+	cvt.ftz.sat.f32.f32 	%r46, %r38;
+	cvt.ftz.sat.f32.f32 	%r47, %r39;
+	cvt.ftz.sat.f32.f32 	%r48, %r40;
+	cvt.ftz.sat.f32.f32 	%r49, %r41;
+	cvt.ftz.sat.f32.f32 	%r50, %r42;
+	cvt.ftz.sat.f32.f32 	%r51, %r43;
+	cvt.ftz.sat.f32.f32 	%r52, %r44;
+	mov.b32 	%r53, 0f4B400001;
+	mov.b32 	%r54, 0f437C0000;
+	fma.rm.ftz.f32 	%r55, %r45, %r54, %r53;
+	fma.rm.ftz.f32 	%r56, %r46, %r54, %r53;
+	fma.rm.ftz.f32 	%r57, %r47, %r54, %r53;
+	fma.rm.ftz.f32 	%r58, %r48, %r54, %r53;
+	fma.rm.ftz.f32 	%r59, %r49, %r54, %r53;
+	fma.rm.ftz.f32 	%r60, %r50, %r54, %r53;
+	fma.rm.ftz.f32 	%r61, %r51, %r54, %r53;
+	fma.rm.ftz.f32 	%r62, %r52, %r54, %r53;
+	add.f32 	%r63, %r55, 0fCB40007F;
+	add.f32 	%r64, %r56, 0fCB40007F;
+	add.f32 	%r65, %r57, 0fCB40007F;
+	add.f32 	%r66, %r58, 0fCB40007F;
+	add.f32 	%r67, %r59, 0fCB40007F;
+	add.f32 	%r68, %r60, 0fCB40007F;
+	add.f32 	%r69, %r61, 0fCB40007F;
+	add.f32 	%r70, %r62, 0fCB40007F;
+	neg.f32 	%r71, %r70;
+	neg.f32 	%r72, %r69;
+	neg.f32 	%r73, %r68;
+	neg.f32 	%r74, %r67;
+	neg.f32 	%r75, %r66;
+	neg.f32 	%r76, %r65;
+	neg.f32 	%r77, %r64;
+	neg.f32 	%r78, %r63;
+	mov.b32 	%r79, 0f3FB8AA3B;
+	fma.rn.ftz.f32 	%r80, %r27, %r79, %r78;
+	fma.rn.ftz.f32 	%r81, %r28, %r79, %r77;
+	fma.rn.ftz.f32 	%r82, %r29, %r79, %r76;
+	fma.rn.ftz.f32 	%r83, %r30, %r79, %r75;
+	fma.rn.ftz.f32 	%r84, %r31, %r79, %r74;
+	fma.rn.ftz.f32 	%r85, %r32, %r79, %r73;
+	fma.rn.ftz.f32 	%r86, %r33, %r79, %r72;
+	fma.rn.ftz.f32 	%r87, %r34, %r79, %r71;
+	mov.b32 	%r88, 0f32A57060;
+	fma.rn.ftz.f32 	%r89, %r27, %r88, %r80;
+	fma.rn.ftz.f32 	%r90, %r28, %r88, %r81;
+	fma.rn.ftz.f32 	%r91, %r29, %r88, %r82;
+	fma.rn.ftz.f32 	%r92, %r30, %r88, %r83;
+	fma.rn.ftz.f32 	%r93, %r31, %r88, %r84;
+	fma.rn.ftz.f32 	%r94, %r32, %r88, %r85;
+	fma.rn.ftz.f32 	%r95, %r33, %r88, %r86;
+	fma.rn.ftz.f32 	%r96, %r34, %r88, %r87;
+	ex2.approx.ftz.f32 	%r97, %r89;
+	ex2.approx.ftz.f32 	%r98, %r90;
+	ex2.approx.ftz.f32 	%r99, %r91;
+	ex2.approx.ftz.f32 	%r100, %r92;
+	ex2.approx.ftz.f32 	%r101, %r93;
+	ex2.approx.ftz.f32 	%r102, %r94;
+	ex2.approx.ftz.f32 	%r103, %r95;
+	shl.b32 	%r104, %r55, 23;
+	shl.b32 	%r105, %r56, 23;
+	shl.b32 	%r106, %r57, 23;
+	shl.b32 	%r107, %r58, 23;
+	shl.b32 	%r108, %r59, 23;
+	shl.b32 	%r109, %r60, 23;
+	shl.b32 	%r110, %r61, 23;
+	shl.b32 	%r111, %r62, 23;
+	ex2.approx.ftz.f32 	%r112, %r96;
 	.loc	1 30 12                         // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:30:12
-	fma.rn.f32 	%r38, %r28, %r27, 0f3F800000;
-	fma.rn.f32 	%r39, %r37, %r36, 0f3F800000;
+	fma.rn.f32 	%r113, %r112, %r111, 0f3F800000;
+	fma.rn.f32 	%r114, %r103, %r110, 0f3F800000;
+	fma.rn.f32 	%r115, %r102, %r109, 0f3F800000;
+	fma.rn.f32 	%r116, %r101, %r108, 0f3F800000;
+	fma.rn.f32 	%r117, %r100, %r107, 0f3F800000;
+	fma.rn.f32 	%r118, %r99, %r106, 0f3F800000;
+	fma.rn.f32 	%r119, %r98, %r105, 0f3F800000;
+	fma.rn.f32 	%r120, %r97, %r104, 0f3F800000;
 	.loc	1 31 13                         // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:31:13
-	div.full.f32 	%r40, %r10, %r38;
-	div.full.f32 	%r41, %r11, %r39;
+	div.full.f32 	%r121, %r19, %r120;
+	div.full.f32 	%r122, %r20, %r119;
+	div.full.f32 	%r123, %r21, %r118;
+	div.full.f32 	%r124, %r22, %r117;
+	div.full.f32 	%r125, %r23, %r116;
+	div.full.f32 	%r126, %r24, %r115;
+	div.full.f32 	%r127, %r25, %r114;
+	div.full.f32 	%r128, %r26, %r113;
 	.loc	1 25 12                         // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:25:12
-	mov.b32 	{%rs3, %rs4}, %r2;
-	cvt.f32.bf16 	%r42, %rs4;
-	cvt.f32.bf16 	%r43, %rs3;
+	mov.b32 	{%rs9, %rs10}, %r5;
+	cvt.f32.bf16 	%r129, %rs10;
+	cvt.f32.bf16 	%r130, %rs9;
 	.loc	1 33 12                         // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:33:12
-	mul.f32 	%r44, %r40, %r43;
-	mul.f32 	%r45, %r41, %r42;
+	mul.f32 	%r131, %r121, %r130;
+	mul.f32 	%r132, %r122, %r129;
 	.loc	1 34 5                          // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:34:5
-	cvt.rn.bf16x2.f32 	%r3, %r45, %r44;
+	cvt.rn.bf16x2.f32 	%r9, %r132, %r131;
+	.loc	1 25 12                         // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:25:12
+	mov.b32 	{%rs11, %rs12}, %r6;
+	cvt.f32.bf16 	%r133, %rs12;
+	cvt.f32.bf16 	%r134, %rs11;
+	.loc	1 33 12                         // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:33:12
+	mul.f32 	%r135, %r123, %r134;
+	mul.f32 	%r136, %r124, %r133;
+	.loc	1 34 5                          // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:34:5
+	cvt.rn.bf16x2.f32 	%r10, %r136, %r135;
+	.loc	1 25 12                         // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:25:12
+	mov.b32 	{%rs13, %rs14}, %r7;
+	cvt.f32.bf16 	%r137, %rs14;
+	cvt.f32.bf16 	%r138, %rs13;
+	.loc	1 33 12                         // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:33:12
+	mul.f32 	%r139, %r125, %r138;
+	mul.f32 	%r140, %r126, %r137;
+	.loc	1 34 5                          // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:34:5
+	cvt.rn.bf16x2.f32 	%r11, %r140, %r139;
+	.loc	1 25 12                         // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:25:12
+	mov.b32 	{%rs15, %rs16}, %r8;
+	cvt.f32.bf16 	%r141, %rs16;
+	cvt.f32.bf16 	%r142, %rs15;
+	.loc	1 33 12                         // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:33:12
+	mul.f32 	%r143, %r127, %r142;
+	mul.f32 	%r144, %r128, %r141;
+	.loc	1 34 5                          // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:34:5
+	cvt.rn.bf16x2.f32 	%r12, %r144, %r143;
 	// begin inline asm
 	.loc	1 34 5                          // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:34:5
-	st.global.b32 [ %rd1 + 0 ], { %r3 };
+	st.global.v4.b32 [ %rd1 + 0 ], { %r9, %r10, %r11, %r12 };
 
 	// end inline asm
 	.loc	1 18 1                          // ckfssmovd344jqicqramageu5fmzziyp74evrkyceimupmvqjqxr.py:18:1
