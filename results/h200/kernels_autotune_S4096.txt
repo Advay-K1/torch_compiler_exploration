@@ -1,0 +1,7 @@
+--- autotune
+calls    avg us           grid         block regs   smem  kernel
+    2     519.8     [2, 66, 1]   [384, 1, 1]  168 213196  nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+    1     533.1    [512, 1, 1]   [256, 1, 1]  171 196608  triton_tem_fused__to_copy__unsafe_view_add_div_exp_mm_mul_neg_t_view_2
+    1      67.3  [49152, 1, 1]   [128, 1, 1]   32      0  triton_poi_fused__to_copy__unsafe_view_add_div_exp_mul_neg_1
+    1      17.1   [2048, 1, 1]   [256, 1, 1]   32     64  triton_red_fused__to_copy_add_div_mul_sqrt_sum_0
+launches/call 5   GPU busy/call 1.657 ms

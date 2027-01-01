@@ -1,0 +1,1609 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  11pt,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmonofont[Scale=0.82]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% Included by pandoc (-H). Wrap long code lines instead of running off the page.
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\},fontsize=\small}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines,breakanywhere,fontsize=\small}
+% Tables: a little smaller so the wide result tables fit the text width.
+\AtBeginEnvironment{longtable}{\footnotesize}
+\setlength{\LTcapwidth}{\linewidth}
+\usepackage{float}
+\let\origfigure\figure
+\let\endorigfigure\endfigure
+\renewenvironment{figure}[1][2]{\origfigure[htbp]}{\endorigfigure}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={From torch.compile to a Hand-Written Hopper Kernel},
+  colorlinks=true,
+  linkcolor={black},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{From \texttt{torch.compile} to a Hand-Written Hopper Kernel}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{What Inductor launches for the Qwen3-8B MLP block, and what it
+takes to beat it on an H200}
+\author{}
+\date{January 2027}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We take the MLP block of Qwen3-8B (RMSNorm, gate and up projections,
+SiLU, down projection, residual) and follow it through the PyTorch
+compiler stack on one NVIDIA H200: the FX graph TorchDynamo captures,
+the ATen graph AOTAutograd produces, the kernels Inductor fuses and
+generates, and the Triton, PTX and SASS they compile to. Eager PyTorch
+launches 20 kernels per call; \texttt{torch.compile} launches 6 and is
+1.35× faster. We then write the block as a custom CUDA kernel for Hopper
+(WGMMA, TMA, a producer-less shared-memory ring, fused SiLU, a folded
+RMSNorm and a residual added by the TMA engine) that runs in 3 launches,
+needs 2.7× less memory than compiled PyTorch, and is 4--8\% faster than
+\texttt{torch.compile} across prefill lengths of 1K to 16K tokens, at
+650--660 TFLOP/s. The last section explains why the GPU's 700 W power
+cap, not its tensor cores, sets the ceiling.
+\end{abstract}
+
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+\section{Introduction}\label{introduction}
+
+Large-language-model prefill is a matrix-multiplication problem: a long
+prompt is pushed through every layer at once, so each weight matrix is
+multiplied by thousands of token vectors. In Qwen3-8B, 78\% of the
+weight-matmul FLOPs of each layer are in its MLP block. This post
+follows that block from a dozen lines of PyTorch all the way down to
+machine code, twice.
+
+The first time, we let the compiler do the work. We look at what
+\texttt{torch.compile} does at each layer of its stack, what it
+produces, and which GPU kernels it finally launches. The second time, we
+write the block ourselves as a CUDA kernel for the H200's Hopper
+architecture, and go through each design decision and the measurements
+behind it. The structure follows Simon Boehm's
+\href{https://siboehm.com/articles/22/CUDA-MMM}{\emph{How to Optimize a
+CUDA Matmul Kernel}}: start from the simple version, then add one idea
+at a time, each justified by a number.
+
+All measurements are on one NVIDIA H200 (132 SMs, 141 GB HBM3e, 700 W
+power limit) with the real layer-0 weights of Qwen3-8B in bf16, PyTorch
+2.16 (CUDA 13.2, Triton 3.9). Times are for back-to-back calls, median
+of three rounds of about a second each.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1304}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1739}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+S = 4096 tokens
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+ms / call
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+TFLOP/s
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+kernel launches
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+peak extra memory
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+vs eager
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+eager PyTorch & 2.690 & 460 & 20 & 704 MiB & 1.00× \\
+\texttt{torch.compile} (default) & 1.994 & 620 & 6 & 256 MiB & 1.35× \\
+\texttt{torch.compile} (max-autotune) & 1.998 & 619 & 5 & 256 MiB &
+1.35× \\
+cuBLAS, the three matmuls only & 1.897 & 652 & 3 & -- & 1.42× \\
+\textbf{custom kernel (in place)} & \textbf{1.874} & \textbf{660} &
+\textbf{3} & \textbf{96 MiB} & \textbf{1.44×} \\
+\end{longtable}
+}
+
+The cuBLAS row is not a complete implementation: it runs only the three
+matrix multiplications, with no RMSNorm, SiLU or residual. It is there
+as a yardstick for what NVIDIA's own GEMMs achieve on the same work.
+``Peak extra memory'' is what one call allocates on top of the weights
+and the input.
+
+\section{The MLP block in PyTorch}\label{the-mlp-block-in-pytorch}
+
+Each Qwen3 decoder layer ends with a gated MLP, wrapped in a pre-norm
+and a residual connection. This is the whole block, written without
+\texttt{F.silu} or \texttt{F.rms\_norm}, as if the library did not
+provide them:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{def}\NormalTok{ silu(x):}
+\NormalTok{    xf }\OperatorTok{=}\NormalTok{ x.}\BuiltInTok{float}\NormalTok{()}
+    \ControlFlowTok{return}\NormalTok{ (xf }\OperatorTok{/}\NormalTok{ (}\FloatTok{1.0} \OperatorTok{+}\NormalTok{ torch.exp(}\OperatorTok{{-}}\NormalTok{xf))).to(x.dtype)}
+
+\KeywordTok{class}\NormalTok{ RMSNorm(nn.Module):}
+    \KeywordTok{def} \FunctionTok{\_\_init\_\_}\NormalTok{(}\VariableTok{self}\NormalTok{, d, eps}\OperatorTok{=}\FloatTok{1e{-}6}\NormalTok{):}
+        \BuiltInTok{super}\NormalTok{().}\FunctionTok{\_\_init\_\_}\NormalTok{()}
+        \VariableTok{self}\NormalTok{.weight }\OperatorTok{=}\NormalTok{ nn.Parameter(torch.ones(d))}
+        \VariableTok{self}\NormalTok{.eps }\OperatorTok{=}\NormalTok{ eps}
+
+    \KeywordTok{def}\NormalTok{ forward(}\VariableTok{self}\NormalTok{, x):}
+\NormalTok{        dtype }\OperatorTok{=}\NormalTok{ x.dtype}
+\NormalTok{        x }\OperatorTok{=}\NormalTok{ x.}\BuiltInTok{float}\NormalTok{()}
+\NormalTok{        mean\_squared\_x }\OperatorTok{=}\NormalTok{ (x }\OperatorTok{*}\NormalTok{ x).}\BuiltInTok{sum}\NormalTok{(dim}\OperatorTok{={-}}\DecValTok{1}\NormalTok{, keepdim}\OperatorTok{=}\VariableTok{True}\NormalTok{) }\OperatorTok{/}\NormalTok{ x.shape[}\OperatorTok{{-}}\DecValTok{1}\NormalTok{]}
+\NormalTok{        x }\OperatorTok{=}\NormalTok{ x }\OperatorTok{/}\NormalTok{ torch.sqrt(mean\_squared\_x }\OperatorTok{+} \VariableTok{self}\NormalTok{.eps)}
+        \ControlFlowTok{return} \VariableTok{self}\NormalTok{.weight }\OperatorTok{*}\NormalTok{ x.to(dtype)}
+
+\KeywordTok{class}\NormalTok{ MLP(nn.Module):}
+    \KeywordTok{def} \FunctionTok{\_\_init\_\_}\NormalTok{(}\VariableTok{self}\NormalTok{, d}\OperatorTok{=}\DecValTok{4096}\NormalTok{, I}\OperatorTok{=}\DecValTok{12288}\NormalTok{):}
+        \BuiltInTok{super}\NormalTok{().}\FunctionTok{\_\_init\_\_}\NormalTok{()}
+        \VariableTok{self}\NormalTok{.up\_proj   }\OperatorTok{=}\NormalTok{ nn.Linear(d, I, bias}\OperatorTok{=}\VariableTok{False}\NormalTok{)}
+        \VariableTok{self}\NormalTok{.gate\_proj }\OperatorTok{=}\NormalTok{ nn.Linear(d, I, bias}\OperatorTok{=}\VariableTok{False}\NormalTok{)}
+        \VariableTok{self}\NormalTok{.down\_proj }\OperatorTok{=}\NormalTok{ nn.Linear(I, d, bias}\OperatorTok{=}\VariableTok{False}\NormalTok{)}
+
+    \KeywordTok{def}\NormalTok{ forward(}\VariableTok{self}\NormalTok{, x):}
+        \ControlFlowTok{return} \VariableTok{self}\NormalTok{.down\_proj(silu(}\VariableTok{self}\NormalTok{.gate\_proj(x)) }\OperatorTok{*} \VariableTok{self}\NormalTok{.up\_proj(x))}
+
+\KeywordTok{class}\NormalTok{ MLPBlock(nn.Module):}
+    \KeywordTok{def} \FunctionTok{\_\_init\_\_}\NormalTok{(}\VariableTok{self}\NormalTok{, d}\OperatorTok{=}\DecValTok{4096}\NormalTok{, I}\OperatorTok{=}\DecValTok{12288}\NormalTok{, eps}\OperatorTok{=}\FloatTok{1e{-}6}\NormalTok{):}
+        \BuiltInTok{super}\NormalTok{().}\FunctionTok{\_\_init\_\_}\NormalTok{()}
+        \VariableTok{self}\NormalTok{.post\_attention\_layernorm }\OperatorTok{=}\NormalTok{ RMSNorm(d, eps)}
+        \VariableTok{self}\NormalTok{.mlp }\OperatorTok{=}\NormalTok{ MLP(d, I)}
+
+    \KeywordTok{def}\NormalTok{ forward(}\VariableTok{self}\NormalTok{, x):}
+        \ControlFlowTok{return}\NormalTok{ x }\OperatorTok{+} \VariableTok{self}\NormalTok{.mlp(}\VariableTok{self}\NormalTok{.post\_attention\_layernorm(x))}
+\end{Highlighting}
+\end{Shaded}
+
+RMSNorm and SiLU upcast to FP32 internally and round back to bf16, the
+same way as the Hugging Face implementation.
+
+\subsection{Operations and shapes}\label{operations-and-shapes}
+
+With hidden size \(d = 4096\), intermediate size \(I = 12288\) and a
+prompt of \(S\) tokens, the block computes
+
+\[
+\begin{aligned}
+n &= w \odot \frac{x}{\sqrt{\tfrac{1}{d}\sum_j x_j^2 + \epsilon}} && x, n \in \mathbb{R}^{S \times 4096} \\
+g &= n\,W_g^\top, \quad u = n\,W_u^\top && W_g, W_u \in \mathbb{R}^{12288 \times 4096},\; g, u \in \mathbb{R}^{S \times 12288} \\
+h &= \mathrm{SiLU}(g) \odot u, \quad \mathrm{SiLU}(z) = \frac{z}{1 + e^{-z}} && h \in \mathbb{R}^{S \times 12288} \\
+y &= x + h\,W_d^\top && W_d \in \mathbb{R}^{4096 \times 12288},\; y \in \mathbb{R}^{S \times 4096}
+\end{aligned}
+\]
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Dataflow
+of the Qwen3-8B MLP block. Blue boxes are matrix multiplications; the
+other colors are the elementwise and reduction steps, and the same
+colors are used for them throughout the post.}]{figures/block.pdf}
+\caption{Dataflow of the Qwen3-8B MLP block. Blue boxes are matrix
+multiplications; the other colors are the elementwise and reduction
+steps, and the same colors are used for them throughout the post.}
+\end{figure}
+
+\texttt{nn.Linear} stores its weight as
+\texttt{{[}out\_features,\ in\_features{]}}, so each projection
+multiplies by the transpose. All three weight matrices have
+\(4096 \times 12288 \approx 50.3\) M elements, or 96 MiB each in bf16,
+302 MB for the block.
+
+The work is dominated by the three matmuls: each costs
+\(2 \cdot S \cdot 4096 \cdot 12288\) FLOPs, so the block costs
+
+\[\text{FLOPs} = 6 \cdot S \cdot d \cdot I \approx 302 \text{ MFLOP per token}, \qquad 1.24 \text{ TFLOP at } S = 4096.\]
+
+RMSNorm, SiLU and the residual add are \(O(S \cdot I)\): about 0.1\% of
+the FLOPs. But they are not free, because they move data: at
+\(S = 4096\), \(g\), \(u\) and \(h\) are 96 MiB each, and every
+elementwise kernel reads and writes them in full.
+
+\subsection{Prefill is compute-bound}\label{prefill-is-compute-bound}
+
+Whether a kernel is limited by the tensor cores or by memory depends on
+its \emph{arithmetic intensity}, FLOPs per byte moved to or from HBM.
+The weights (302 MB) have to be read at least once per call whatever
+\(S\) is, while the FLOPs grow with \(S\). So the intensity is roughly
+\(S\) FLOPs per byte, and the block becomes compute-bound once \(S\)
+exceeds the H200's ridge point of about
+\(850 \text{ TFLOP/s} / 4.3 \text{ TB/s} \approx 200\) tokens (both
+numbers measured, see below). Decoding one token at a time sits far to
+the left of that ridge, and prefill sits far to the right.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio,alt={Attainable
+throughput versus prompt length: the minimum of the measured tensor-core
+ceiling and the HBM ceiling for the block's compulsory traffic. Points
+are the measured implementations. Every prefill length we target is
+compute-bound, so a good implementation should be judged in
+TFLOP/s.}]{figures/roofline.pdf}
+\caption{Attainable throughput versus prompt length: the minimum of the
+measured tensor-core ceiling and the HBM ceiling for the block's
+compulsory traffic. Points are the measured implementations. Every
+prefill length we target is compute-bound, so a good implementation
+should be judged in TFLOP/s.}
+\end{figure}
+
+The tensor-core ceiling in that plot is not the datasheet's 989 TFLOP/s.
+That figure assumes the boost clock of 1.83 GHz. Under sustained
+tensor-core load the H200 reaches its 700 W power limit and lowers its
+clock, and a synthetic benchmark with all operands already in shared
+memory peaks at about 850 TFLOP/s. We return to power at the end,
+because it turns out to be the real limit.
+
+\section{Eager PyTorch: 20 kernels}\label{eager-pytorch-20-kernels}
+
+Run eagerly, every PyTorch operation is its own CUDA kernel. At
+\(S = 4096\) one call launches 20:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3636}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3636}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2727}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+kernels
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+avg µs
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+what
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+3 & 515 & cuBLAS GEMMs for gate, up, down
+(\texttt{nvjet\_sm90\_tst\_256x128\_64x4\_…}) \\
+9 & 1--140 & RMSNorm: \texttt{to(float)}, \texttt{x*x}, \texttt{sum},
+\texttt{/4096}, \texttt{+eps}, \texttt{sqrt}, divide, \texttt{to(bf16)},
+\texttt{*w} \\
+7 & 34--140 & SiLU and multiply: \texttt{to(float)}, \texttt{neg},
+\texttt{exp}, \texttt{+1}, divide, \texttt{to(bf16)}, \texttt{*up} \\
+1 & 22 & residual add \\
+\end{longtable}
+}
+
+The three GEMMs take 1.55 ms. The other 17 kernels take 0.87 ms, more
+than half as long again, for 0.1\% of the FLOPs. SiLU alone writes four
+FP32 temporaries of \(S \times 12288\) elements (192 MiB each at
+\(S = 4096\)), and each is read back by the next kernel. In total the
+eager block moves about 4.1 GB through HBM per call; 2.7 GB of that is
+the SiLU chain.
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={One
+call at S = 4096, kernel by kernel, taken from the PyTorch profiler. The
+profiler records only a few calls, before the power limit lowers the
+clock, so its durations are about 15\% shorter than the sustained
+timings in the tables.}]{figures/timeline.pdf}
+\caption{One call at S = 4096, kernel by kernel, taken from the PyTorch
+profiler. The profiler records only a few calls, before the power limit
+lowers the clock, so its durations are about 15\% shorter than the
+sustained timings in the tables.}
+\end{figure}
+
+\section{\texorpdfstring{What \texttt{torch.compile}
+does}{What torch.compile does}}\label{what-torch.compile-does}
+
+\texttt{torch.compile(block)} returns a module that, on its first call,
+captures the Python code, optimizes it, and generates new kernels. Its
+stack has several layers, and each one leaves an artifact you can read.
+The environment variables used to dump them here were
+\texttt{TORCH\_LOGS="graph\_code,post\_grad\_graphs,fusion,output\_code"}
+and \texttt{TORCH\_COMPILE\_DEBUG=1}; all of the outputs are in the
+repository under \texttt{results/h200/inductor\_default/}.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.95\linewidth,height=\textheight,keepaspectratio,alt={The
+torch.compile stack and the artifact each layer leaves
+behind.}]{figures/compile_stack.pdf}
+\caption{The \protect\texttt{torch.compile} stack and the artifact each
+layer leaves behind.}
+\end{figure}
+
+\subsection{TorchDynamo: from Python bytecode to an FX
+graph}\label{torchdynamo-from-python-bytecode-to-an-fx-graph}
+
+Dynamo hooks into CPython's frame evaluation (PEP 523) and, instead of
+running \texttt{forward}, runs its bytecode \emph{symbolically}. It
+records every tensor operation into an FX graph and turns every
+Python-level fact it relied on into a \emph{guard}: the input is a bf16
+CUDA tensor of shape \texttt{{[}1,\ 4096,\ 4096{]}}, the module's
+weights are these objects, and so on. Later calls check the guards and
+jump straight to the compiled code. With \texttt{dynamic=False} a new
+sequence length fails the guards and triggers a recompile, which is why
+each prompt length is compiled once before timing.
+
+The captured graph is still at the level of the Python source, one line
+per operation, with the source line attached:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# File: mlp.py:19 in forward, code: mean\_squared\_x = (x*x).sum(dim = {-}1, keepdim = True) / x.shape[{-}1]}
+\NormalTok{mul: }\StringTok{"f32[1, 4096, 4096]"} \OperatorTok{=}\NormalTok{ x }\OperatorTok{*}\NormalTok{ x}
+\NormalTok{sum\_1: }\StringTok{"f32[1, 4096, 1]"} \OperatorTok{=}\NormalTok{ mul.}\BuiltInTok{sum}\NormalTok{(dim }\OperatorTok{=} \OperatorTok{{-}}\DecValTok{1}\NormalTok{, keepdim }\OperatorTok{=} \VariableTok{True}\NormalTok{)}
+\NormalTok{mean\_squared\_x: }\StringTok{"f32[1, 4096, 1]"} \OperatorTok{=}\NormalTok{ sum\_1 }\OperatorTok{/} \DecValTok{4096}
+\NormalTok{...}
+\CommentTok{\# File: mlp.py:32 in forward, code: return self.down\_proj(silu(self.gate\_proj(x)) * self.up\_proj(x))}
+\NormalTok{linear: }\StringTok{"bf16[1, 4096, 12288]"} \OperatorTok{=}\NormalTok{ torch.\_C.\_nn.linear(mul\_1, l\_self\_modules\_mlp\_modules\_gate\_proj\_parameters\_weight\_)}
+\end{Highlighting}
+\end{Shaded}
+
+The whole block became one graph with no graph breaks, because it
+contains nothing Dynamo cannot trace: no data-dependent Python control
+flow, no calls into unsupported libraries.
+
+\subsection{AOTAutograd: functionalize and
+decompose}\label{aotautograd-functionalize-and-decompose}
+
+AOTAutograd traces the FX graph again, this time through PyTorch's
+dispatcher, down to ATen and \texttt{prims} operators. Under
+\texttt{torch.no\_grad()} it produces a forward-only graph. On the way
+it \emph{functionalizes} the graph, replacing in-place operations and
+aliasing views with pure ones, and \emph{decomposes} composite operators
+into simpler ones. \texttt{nn.Linear} becomes an explicit
+\texttt{permute} of the weight and a 2-D \texttt{mm}; \texttt{.float()}
+becomes \texttt{prims.convert\_element\_type}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{permute: }\StringTok{"bf16[4096, 12288]"} \OperatorTok{=}\NormalTok{ torch.ops.aten.permute.default(arg2\_1, [}\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{])}
+\NormalTok{view: }\StringTok{"bf16[4096, 4096]"} \OperatorTok{=}\NormalTok{ torch.ops.aten.view.default(mul\_1, [}\DecValTok{4096}\NormalTok{, }\DecValTok{4096}\NormalTok{])}
+\NormalTok{mm: }\StringTok{"bf16[4096, 12288]"} \OperatorTok{=}\NormalTok{ torch.ops.aten.mm.default(view, permute)}
+\NormalTok{convert\_element\_type\_4: }\StringTok{"f32[1, 4096, 12288]"} \OperatorTok{=}\NormalTok{ torch.ops.prims.convert\_element\_type.default(view\_1, torch.float32)}
+\NormalTok{neg: }\StringTok{"f32[1, 4096, 12288]"} \OperatorTok{=}\NormalTok{ torch.ops.aten.neg.default(convert\_element\_type\_4)}
+\NormalTok{exp: }\StringTok{"f32[1, 4096, 12288]"} \OperatorTok{=}\NormalTok{ torch.ops.aten.exp.default(neg)}
+\end{Highlighting}
+\end{Shaded}
+
+Every node now has a fixed dtype and shape, and there are no side
+effects: the form Inductor needs to reorder and fuse freely. Inductor
+then runs its own graph passes on it (the ``post-grad'' graph in the
+logs), which for this block change nothing of note.
+
+\subsection{Inductor: lowering, fusion, and code
+generation}\label{inductor-lowering-fusion-and-code-generation}
+
+Inductor \emph{lowers} each ATen node into its own loop-level IR.
+Elementwise ops become \texttt{Pointwise} nodes, described by an
+indexing function and an inner function per element; \texttt{sum}
+becomes a \texttt{Reduction}; \texttt{mm} becomes an
+\texttt{ExternKernel}, a call into a library, because by default
+Inductor leaves matrix multiplication to cuBLAS.
+
+The \emph{scheduler} then fuses nodes. Two nodes can share a kernel if
+the consumer reads the producer's output at the same index it writes, or
+in a compatible way for reductions. Fusing them means the intermediate
+value stays in registers and never goes to memory. The rules are greedy
+and based on a memory-traffic score, and they produce this:
+
+\begin{figure}
+\centering
+\includegraphics[width=0.95\linewidth,height=\textheight,keepaspectratio,alt={How
+the 20 ATen nodes are grouped into kernels. Each colored cell is one
+node, in graph order; a color is one kernel. Left: default mode, 3
+Triton kernels and 3 cuBLAS calls. Right: max-autotune, where the
+residual add moves into the epilogue of a Triton matmul for
+down\_proj.}]{figures/fusion.pdf}
+\caption{How the 20 ATen nodes are grouped into kernels. Each colored
+cell is one node, in graph order; a color is one kernel. Left: default
+mode, 3 Triton kernels and 3 cuBLAS calls. Right: max-autotune, where
+the residual add moves into the epilogue of a Triton matmul for
+\protect\texttt{down\_proj}.}
+\end{figure}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{RMSNorm → one reduction kernel}
+  (\texttt{triton\_red\_fused\_...\_0}). The sum of squares and the
+  normalization fuse because they read the same row, which gives a
+  two-pass loop over each row of 4096 elements.
+\item
+  \textbf{SiLU and the multiply → one pointwise kernel}
+  (\texttt{triton\_poi\_fused\_...\_1}), even though the \texttt{up}
+  matmul sits between them in the graph. The scheduler does not need the
+  graph's order, only its dependencies.
+\item
+  \textbf{Residual → one pointwise kernel}
+  (\texttt{triton\_poi\_fused\_...\_2}), which cannot fuse into the
+  cuBLAS call before it.
+\end{itemize}
+
+\emph{Memory planning} then assigns buffers. The SiLU kernel writes its
+result into the buffer of \texttt{gate\_proj}'s output, which is dead
+afterwards
+(\texttt{buf4\ =\ reinterpret\_tensor(buf2,\ ...);\ del\ buf2\ \ \#\ reuse}),
+and the residual add likewise reuses the buffer of \texttt{down\_proj}'s
+output.
+
+Finally, \emph{code generation} writes a Python module,
+\texttt{output\_code.py}, with the Triton kernels as source and a
+\texttt{call} function that launches everything in order. This is the
+entire compiled block with comments removed:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{def}\NormalTok{ call(}\VariableTok{self}\NormalTok{, args):}
+\NormalTok{    arg0\_1, arg1\_1, arg2\_1, arg3\_1, arg4\_1 }\OperatorTok{=}\NormalTok{ args      }\CommentTok{\# x, norm weight, W\_gate, W\_up, W\_down}
+\NormalTok{    buf1 }\OperatorTok{=}\NormalTok{ empty\_strided\_cuda((}\DecValTok{1}\NormalTok{, }\DecValTok{4096}\NormalTok{, }\DecValTok{4096}\NormalTok{), (}\DecValTok{16777216}\NormalTok{, }\DecValTok{4096}\NormalTok{, }\DecValTok{1}\NormalTok{), torch.bfloat16)}
+\NormalTok{    triton\_red\_fused\_\_to\_copy\_add\_div\_mul\_sqrt\_sum\_0.run(arg0\_1, arg1\_1, buf1, }\DecValTok{4096}\NormalTok{, }\DecValTok{4096}\NormalTok{, stream}\OperatorTok{=}\NormalTok{raw\_stream0)}
+\NormalTok{    buf2 }\OperatorTok{=}\NormalTok{ empty\_strided\_cuda((}\DecValTok{4096}\NormalTok{, }\DecValTok{12288}\NormalTok{), (}\DecValTok{12288}\NormalTok{, }\DecValTok{1}\NormalTok{), torch.bfloat16)}
+\NormalTok{    extern\_kernels.mm(reinterpret\_tensor(buf1, (}\DecValTok{4096}\NormalTok{, }\DecValTok{4096}\NormalTok{), (}\DecValTok{4096}\NormalTok{, }\DecValTok{1}\NormalTok{), }\DecValTok{0}\NormalTok{),}
+\NormalTok{                      reinterpret\_tensor(arg2\_1, (}\DecValTok{4096}\NormalTok{, }\DecValTok{12288}\NormalTok{), (}\DecValTok{1}\NormalTok{, }\DecValTok{4096}\NormalTok{), }\DecValTok{0}\NormalTok{), out}\OperatorTok{=}\NormalTok{buf2)}
+\NormalTok{    buf3 }\OperatorTok{=}\NormalTok{ empty\_strided\_cuda((}\DecValTok{4096}\NormalTok{, }\DecValTok{12288}\NormalTok{), (}\DecValTok{12288}\NormalTok{, }\DecValTok{1}\NormalTok{), torch.bfloat16)}
+\NormalTok{    extern\_kernels.mm(reinterpret\_tensor(buf1, (}\DecValTok{4096}\NormalTok{, }\DecValTok{4096}\NormalTok{), (}\DecValTok{4096}\NormalTok{, }\DecValTok{1}\NormalTok{), }\DecValTok{0}\NormalTok{),}
+\NormalTok{                      reinterpret\_tensor(arg3\_1, (}\DecValTok{4096}\NormalTok{, }\DecValTok{12288}\NormalTok{), (}\DecValTok{1}\NormalTok{, }\DecValTok{4096}\NormalTok{), }\DecValTok{0}\NormalTok{), out}\OperatorTok{=}\NormalTok{buf3)}
+    \KeywordTok{del}\NormalTok{ buf1}
+\NormalTok{    buf4 }\OperatorTok{=}\NormalTok{ reinterpret\_tensor(buf2, (}\DecValTok{1}\NormalTok{, }\DecValTok{4096}\NormalTok{, }\DecValTok{12288}\NormalTok{), (}\DecValTok{50331648}\NormalTok{, }\DecValTok{12288}\NormalTok{, }\DecValTok{1}\NormalTok{), }\DecValTok{0}\NormalTok{)}\OperatorTok{;} \KeywordTok{del}\NormalTok{ buf2  }\CommentTok{\# reuse}
+\NormalTok{    triton\_poi\_fused\_\_to\_copy\_\_unsafe\_view\_add\_div\_exp\_mul\_neg\_1.run(buf4, buf3, }\DecValTok{50331648}\NormalTok{, stream}\OperatorTok{=}\NormalTok{raw\_stream0)}
+    \KeywordTok{del}\NormalTok{ buf3}
+\NormalTok{    buf5 }\OperatorTok{=}\NormalTok{ empty\_strided\_cuda((}\DecValTok{4096}\NormalTok{, }\DecValTok{4096}\NormalTok{), (}\DecValTok{4096}\NormalTok{, }\DecValTok{1}\NormalTok{), torch.bfloat16)}
+\NormalTok{    extern\_kernels.mm(reinterpret\_tensor(buf4, (}\DecValTok{4096}\NormalTok{, }\DecValTok{12288}\NormalTok{), (}\DecValTok{12288}\NormalTok{, }\DecValTok{1}\NormalTok{), }\DecValTok{0}\NormalTok{),}
+\NormalTok{                      reinterpret\_tensor(arg4\_1, (}\DecValTok{12288}\NormalTok{, }\DecValTok{4096}\NormalTok{), (}\DecValTok{1}\NormalTok{, }\DecValTok{12288}\NormalTok{), }\DecValTok{0}\NormalTok{), out}\OperatorTok{=}\NormalTok{buf5)}
+    \KeywordTok{del}\NormalTok{ buf4}
+\NormalTok{    buf6 }\OperatorTok{=}\NormalTok{ reinterpret\_tensor(buf5, (}\DecValTok{1}\NormalTok{, }\DecValTok{4096}\NormalTok{, }\DecValTok{4096}\NormalTok{), (}\DecValTok{16777216}\NormalTok{, }\DecValTok{4096}\NormalTok{, }\DecValTok{1}\NormalTok{), }\DecValTok{0}\NormalTok{)}\OperatorTok{;} \KeywordTok{del}\NormalTok{ buf5  }\CommentTok{\# reuse}
+\NormalTok{    triton\_poi\_fused\_\_unsafe\_view\_add\_2.run(buf6, arg0\_1, }\DecValTok{16777216}\NormalTok{, stream}\OperatorTok{=}\NormalTok{raw\_stream0)}
+    \ControlFlowTok{return}\NormalTok{ (buf6, )}
+\end{Highlighting}
+\end{Shaded}
+
+The transposes from AOTAutograd have disappeared: they are folded into
+strides (\texttt{(1,\ 4096)}), and cuBLAS is asked for a ``TN'' product,
+so no data is moved. The generated SiLU kernel is short:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\AttributeTok{@triton.jit}
+\KeywordTok{def}\NormalTok{ triton\_poi\_fused\_\_to\_copy\_\_unsafe\_view\_add\_div\_exp\_mul\_neg\_1(in\_out\_ptr0, in\_ptr0, xnumel, XBLOCK: tl.constexpr):}
+\NormalTok{    xnumel }\OperatorTok{=} \DecValTok{50331648}
+\NormalTok{    xoffset }\OperatorTok{=}\NormalTok{ tl.program\_id(}\DecValTok{0}\NormalTok{) }\OperatorTok{*}\NormalTok{ XBLOCK}
+\NormalTok{    xindex }\OperatorTok{=}\NormalTok{ xoffset }\OperatorTok{+}\NormalTok{ tl.arange(}\DecValTok{0}\NormalTok{, XBLOCK)[:]}
+\NormalTok{    x0 }\OperatorTok{=}\NormalTok{ xindex}
+\NormalTok{    tmp0 }\OperatorTok{=}\NormalTok{ tl.load(in\_out\_ptr0 }\OperatorTok{+}\NormalTok{ (x0), }\VariableTok{None}\NormalTok{).to(tl.float32)     }\CommentTok{\# gate}
+\NormalTok{    tmp8 }\OperatorTok{=}\NormalTok{ tl.load(in\_ptr0 }\OperatorTok{+}\NormalTok{ (x0), }\VariableTok{None}\NormalTok{).to(tl.float32)         }\CommentTok{\# up}
+\NormalTok{    tmp3 }\OperatorTok{=}\NormalTok{ libdevice.exp(}\OperatorTok{{-}}\NormalTok{tmp0)}
+\NormalTok{    tmp6 }\OperatorTok{=}\NormalTok{ tmp0 }\OperatorTok{/}\NormalTok{ (tmp3 }\OperatorTok{+} \FloatTok{1.0}\NormalTok{)}
+\NormalTok{    tmp9 }\OperatorTok{=}\NormalTok{ tmp6 }\OperatorTok{*}\NormalTok{ tmp8}
+\NormalTok{    tl.store(in\_out\_ptr0 }\OperatorTok{+}\NormalTok{ (x0), tmp9, }\VariableTok{None}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+The FP32 intermediates that eager PyTorch wrote to memory are now
+registers. The kernel reads \texttt{gate} and \texttt{up} once and
+writes \texttt{h} once: 302 MB in 67 µs, about 4.5 TB/s, which is as
+fast as HBM allows.
+
+\subsection{Triton: from Python to
+SASS}\label{triton-from-python-to-sass}
+
+\texttt{XBLOCK} is left open in the source. Inductor's pointwise
+autotuner compiles a few configurations, times them on the first call,
+and keeps the fastest. Both candidates are in the cache:
+\texttt{XBLOCK=512} with 8 warps, and the winner, \texttt{XBLOCK=1024}
+with 4 warps. Then each one goes through Triton's compiler:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{TTIR}, Triton's MLIR dialect: the kernel as operations on
+  whole blocks, \texttt{tensor\textless{}1024xbf16\textgreater{}}, with
+  no notion of threads. \texttt{libdevice.exp} becomes a call to
+  \texttt{\_\_nv\_expf}.
+\item
+  \textbf{TTGIR}, the GPU dialect: every tensor gets a \emph{layout}
+  that maps its elements to threads. Here that is
+  \texttt{\#ttg.blocked\textless{}\{sizePerThread\ =\ {[}8{]},\ threadsPerWarp\ =\ {[}32{]},\ warpsPerCTA\ =\ {[}4{]}\}\textgreater{}},
+  so each of 128 threads owns 8 consecutive bf16 values, 16 bytes. This
+  is where memory coalescing and vector width are decided.
+\item
+  \textbf{LLVM IR} with NVVM intrinsics, then \textbf{PTX} through
+  LLVM's NVPTX backend. Eight contiguous bf16 values per thread become
+  one 128-bit load:
+  \texttt{ld.global.v4.b32\ \{\ \%r1,\ \%r2,\ \%r3,\ \%r4\ \},\ {[}\ \%rd1\ +\ 0\ {]};}.
+  The division becomes \texttt{div.full.f32}, a fast approximate
+  division, and \texttt{expf} becomes a scaled
+  \texttt{ex2.approx.ftz.f32}.
+\item
+  \textbf{SASS}, from \texttt{ptxas}, in the \texttt{.cubin} file:
+  \texttt{LDG.E.128} for the loads, \texttt{MUFU.EX2} (the
+  special-function unit's base-2 exponential) 8 times, \texttt{MUFU.RCP}
+  for the reciprocals, and \texttt{FFMA}s for the range reduction.
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{LDG.E.128 R8, desc[UR4][R2.64] ;        // 8 x bf16 of gate}
+\NormalTok{LDG.E.128 R4, desc[UR4][R4.64] ;        // 8 x bf16 of up}
+\NormalTok{...}
+\NormalTok{MUFU.EX2  R23, R28 ;                    // exp({-}g) as 2\^{}({-}g * log2 e), one per element}
+\NormalTok{...}
+\NormalTok{MUFU.RCP  R25, R16 ;                    // 1 / (1 + exp({-}g))}
+\end{Highlighting}
+\end{Shaded}
+
+The rejected 512-wide configuration had only 2 elements per thread and
+compiled to 32-bit \texttt{LDG.E} loads. The autotuner found the
+difference empirically; nothing in the source asked for vectorization.
+
+\subsection{What runs: 6 kernels}\label{what-runs-6-kernels}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2308}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3077}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2308}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2308}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+kernel
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+avg µs
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+grid × block
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{nvjet\_sm90\_tst\_256x128\_…} × 3 & 516 & 2×66 × 384 & cuBLAS,
+gate / up / down \\
+\texttt{triton\_poi\_fused\_...\_neg\_1} & 67.1 & 49152 × 128 & SiLU ×
+up \\
+\texttt{triton\_red\_fused\_...\_sum\_0} & 22.0 & 4096 × 512 &
+RMSNorm \\
+\texttt{triton\_poi\_fused\_…\_add\_2} & 21.5 & 16384 × 128 & residual
+add \\
+\end{longtable}
+}
+
+The GPU time outside the GEMMs falls from 870 µs to 111 µs, and HBM
+traffic from 4.1 GB to 1.2 GB. The call is 1.35× faster than eager at
+every length we measured. What is left is 93\% matmul, and the matmuls
+are cuBLAS's.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\linewidth,height=\textheight,keepaspectratio,alt={Compulsory
+HBM traffic per call at S = 4096 (each kernel reading its inputs and
+writing its outputs once; a GEMM's re-reads of its operands from L2 are
+not counted). Compilation removes the FP32 temporaries; the custom
+kernel also removes n, g and u.}]{figures/traffic.pdf}
+\caption{Compulsory HBM traffic per call at S = 4096 (each kernel
+reading its inputs and writing its outputs once; a GEMM's re-reads of
+its operands from L2 are not counted). Compilation removes the FP32
+temporaries; the custom kernel also removes \protect\texttt{n},
+\protect\texttt{g} and \protect\texttt{u}.}
+\end{figure}
+
+\subsection{max-autotune: Inductor tries to write the matmuls
+itself}\label{max-autotune-inductor-tries-to-write-the-matmuls-itself}
+
+\texttt{mode="max-autotune-no-cudagraphs"} lets Inductor replace
+\texttt{extern\_kernels.mm} with Triton matmul \emph{templates}, and
+chooses by benchmarking every candidate during compilation. For the gate
+and up shapes:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{AUTOTUNE mm(4096x4096, 4096x12288)}
+\NormalTok{  mm            0.5236 ms 100.0\%}
+\NormalTok{  triton\_mm\_41  0.5581 ms  93.8\%  BLOCK\_M=128, BLOCK\_N=256, BLOCK\_K=64, GROUP\_M=8, num\_stages=4, num\_warps=8}
+\NormalTok{  triton\_mm\_38  0.5992 ms  87.4\%  BLOCK\_M=128, BLOCK\_N=128, BLOCK\_K=64, GROUP\_M=8, num\_stages=3, num\_warps=4}
+\NormalTok{  ...}
+\NormalTok{SingleProcess AUTOTUNE benchmarking takes 1.1769 seconds and 1.8649 seconds precompiling for 22 choices}
+\end{Highlighting}
+\end{Shaded}
+
+cuBLAS wins for gate and up. For \texttt{down\_proj} the best Triton
+template reaches 95.6\% of cuBLAS, but a template has an advantage
+cuBLAS does not: Inductor can fuse the following pointwise op into its
+epilogue. The scheduler benchmarks the fused version and accepts it
+(``\texttt{fusing\ buf5\ with\ buf6\ cause\ 1.000x\ speedup}''), and the
+residual add disappears into \texttt{triton\_tem\_fused\_...\_2}: 5
+kernels. It also benchmarks fusing SiLU × up into the epilogue of the
+gate or the up matmul, reading the other GEMM's result from memory, and
+rejects both (``\texttt{1.005x\ slowdown}''). Even accepted, that fusion
+would remove the round trip of only one of the two intermediates:
+removing both needs one kernel that computes both GEMMs.
+
+The end result is a tie with default mode: 1.998 ms against 1.994 ms.
+Fusing the residual saved a 21 µs kernel but cost about as much in a
+slower matmul. Interestingly, the tile shape Inductor settled on, 128 ×
+256 × 64 with 4 stages and 8 warps, is exactly the tile of the custom
+kernel below.
+
+\subsection{What the compiler could not
+do}\label{what-the-compiler-could-not-do}
+
+After compilation, 93\% of the time is in three GEMMs that are as good
+as cuBLAS can make them. The remaining 7\%, and the 1.2 GB of traffic,
+come from decisions that no general-purpose graph compiler makes today:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{gate\_proj} and \texttt{up\_proj} are separate GEMMs that both
+  write \texttt{{[}S,\ 12288{]}} to memory, only for the next kernel to
+  read them back and combine them. Fusing SiLU × up into the matmul
+  needs \emph{one kernel that computes both products for the same output
+  tile}.
+\item
+  RMSNorm writes a normalized copy of \(x\) that is read only by the
+  gate and up GEMMs.
+\item
+  The residual add reads \(y\) again after the GEMM wrote it.
+\end{itemize}
+
+These are the targets for a custom kernel. They are worth at most about
+7\%; the rest has to come from a matmul at least as fast as cuBLAS.
+
+\section{A custom kernel for Hopper}\label{a-custom-kernel-for-hopper}
+
+The custom implementation runs the block in three launches:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \texttt{rms\_scale}: one FP32 scale per row,
+  \(r_i = 1/\sqrt{\tfrac{1}{d}\sum_j x_{ij}^2 + \epsilon}\). It reads
+  \(x\) once, takes 9 µs, and writes 16 KB.
+\item
+  \textbf{gate/up}: for each output tile,
+  \(h = \mathrm{SiLU}(r \cdot x W_g'^\top) \odot (r \cdot x W_u'^\top)\),
+  with both GEMMs, the norm scale and the SiLU in one kernel. It writes
+  only \(h\).
+\item
+  \textbf{down}: \(y = x + h W_d^\top\), with the residual added by the
+  TMA engine as the tile is stored.
+\end{enumerate}
+
+Both big kernels are the same template, specialized for the two phases.
+It targets Hopper (\texttt{sm\_90a}) and is built on features that
+earlier GPUs do not have. We go through it in the order the data flows.
+
+\subsection{Hopper in one paragraph}\label{hopper-in-one-paragraph}
+
+An H200 has 132 streaming multiprocessors (SMs). Each has 228 KB of
+shared memory and 64K 32-bit registers, and four tensor cores that
+together do 4096 bf16 FLOPs per clock. The kernel relies on four Hopper
+features:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{WGMMA} (\texttt{wgmma.mma\_async}): a \emph{warpgroup}, 4
+  warps or 128 threads, issues one asynchronous matrix-multiply
+  instruction of up to \(64 \times 256 \times 16\). Its operands are
+  read directly from shared memory through \emph{descriptors}, and the
+  accumulator lives in the registers of the 128 threads.
+\item
+  \textbf{TMA}, the Tensor Memory Accelerator: a copy engine that moves
+  a whole 2-D tile between global and shared memory from a single
+  instruction issued by a single thread, with address generation, bounds
+  handling and swizzling done in hardware.
+\item
+  \textbf{Transaction-count barriers}: Hopper's shared-memory
+  \texttt{mbarrier}s can count bytes, so a TMA copy can signal ``these
+  48 KB have arrived'' and threads can wait on that.
+\item
+  \textbf{TMA reduce}: the same engine can \emph{add} a shared-memory
+  tile into global memory instead of overwriting it.
+\end{itemize}
+
+\subsection{Tiling: one 128 × 256 output tile per CTA
+step}\label{tiling-one-128-256-output-tile-per-cta-step}
+
+A matmul kernel divides the output \(C = A B^\top\) into tiles and gives
+each tile to one thread block (CTA). The CTA walks along the shared
+dimension \(K\) in steps, multiplying a slice of \(A\)'s rows by a slice
+of \(B\)'s rows and accumulating. Its tile size sets the arithmetic
+intensity: every step loads \((M_t + N_t) \cdot K_t\) elements and does
+\(2 M_t N_t K_t\) FLOPs.
+
+We use \(M_t \times N_t \times K_t = 128 \times 256 \times 64\). One
+step loads a \(128 \times 64\) slice of \(x\) (16 KB) and a
+\(256 \times 64\) slice of the weight (32 KB), and does 4.2 MFLOP with
+them: 85 FLOPs per byte loaded into shared memory. At 4096 FLOP/clock
+the tensor cores need 1024 cycles for that step, so the SM must receive
+47 bytes per cycle to keep them busy. All 132 SMs together need about 9
+TB/s at the clock they actually run at. That is twice what HBM delivers
+(4.3 TB/s measured) and close to what L2 does (9.1 TB/s measured), so
+the operands must come mostly from L2, and the loads must be started
+well ahead of use.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio,alt={Tiling
+of the gate (or up) GEMM. One CTA computes a 128 × 256 tile of the
+output; for each of the 64 steps along K it loads one slot: 128 × 64 of
+x and 256 × 64 of the weight. Drawn not to scale.}]{figures/tiling.pdf}
+\caption{Tiling of the gate (or up) GEMM. One CTA computes a 128 × 256
+tile of the output; for each of the 64 steps along K it loads one slot:
+128 × 64 of x and 256 × 64 of the weight. Drawn not to scale.}
+\end{figure}
+
+Why not larger? The accumulator has to fit in registers, and with 128 ×
+256 FP32 values over 256 threads it already takes 128 registers per
+thread (more below). A 192 × 256 tile was tried in the earlier kernel:
+it leaves shared memory for only 2--3 pipeline slots, and the tensor
+cores starve.
+
+At \(S = 4096\) the gate/up phase has \(32 \times 48 = 1536\) tiles and
+the down phase \(32 \times 16 = 512\), about 11.6 and 3.9 tiles per SM.
+The kernel is \emph{persistent}: it launches exactly 132 CTAs, one per
+SM, and each loops over tiles \texttt{b,\ b\ +\ 132,\ b\ +\ 264,\ …}.
+This avoids paying a CTA's setup cost per tile, and lets the pipeline
+keep running from one tile into the next.
+
+\subsection{The pipeline: a 4-slot ring with no producer
+warp}\label{the-pipeline-a-4-slot-ring-with-no-producer-warp}
+
+A matmul is fast only if the next operands are already in shared memory
+when the tensor cores finish with the current ones. A 48 KB load takes
+hundreds of nanoseconds to over a microsecond to arrive, so the kernel
+must keep several loads in flight. Shared memory is split into a
+\emph{ring} of 4 slots of 48 KB each (192 KB in total), and the loads
+run up to 3 slots ahead of the math.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{constexpr} \DataTypeTok{int}\NormalTok{ BK }\OperatorTok{=} \DecValTok{64}\OperatorTok{,}\NormalTok{ BN }\OperatorTok{=} \DecValTok{256}\OperatorTok{,}\NormalTok{ WG }\OperatorTok{=} \DecValTok{2}\OperatorTok{,}\NormalTok{ STAGES }\OperatorTok{=} \DecValTok{4}\OperatorTok{;}
+\KeywordTok{constexpr} \DataTypeTok{int}\NormalTok{ TM }\OperatorTok{=}\NormalTok{ WG }\OperatorTok{*} \DecValTok{64}\OperatorTok{;}                                     \CommentTok{// 128 rows per tile}
+\KeywordTok{constexpr} \DataTypeTok{int}\NormalTok{ A\_BYTES }\OperatorTok{=}\NormalTok{ TM }\OperatorTok{*}\NormalTok{ BK }\OperatorTok{*} \DecValTok{2}\OperatorTok{,}\NormalTok{ B\_BYTES }\OperatorTok{=}\NormalTok{ BN }\OperatorTok{*}\NormalTok{ BK }\OperatorTok{*} \DecValTok{2}\OperatorTok{;}     \CommentTok{// 16 KB of x, 32 KB of weight}
+\KeywordTok{constexpr} \DataTypeTok{int} \ExtensionTok{SLOT} \OperatorTok{=}\NormalTok{ A\_BYTES }\OperatorTok{+}\NormalTok{ B\_BYTES}\OperatorTok{;}                         \CommentTok{// 48 KB per ring slot}
+\end{Highlighting}
+\end{Shaded}
+
+The usual Hopper design, as in CUTLASS, gives loading to a dedicated
+\emph{producer} warpgroup and the math to \emph{consumer} warpgroups.
+This kernel has no producer. Only two things are needed to issue a load:
+one thread, and the knowledge that the slot is free. So whichever warp
+finishes with a slot \emph{last} issues that slot's next load:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{auto}\NormalTok{ release }\OperatorTok{=} \OperatorTok{[\&](}\DataTypeTok{int}\NormalTok{ i}\OperatorTok{)} \OperatorTok{\{}                  \CommentTok{// called once per warp when it is done with iteration i}
+    \DataTypeTok{int} \OperatorTok{*}\NormalTok{q }\OperatorTok{=}\NormalTok{ done }\OperatorTok{+}\NormalTok{ i }\OperatorTok{\%}\NormalTok{ STAGES}\OperatorTok{;}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{atomicAdd}\OperatorTok{(}\NormalTok{q}\OperatorTok{,} \DecValTok{1}\OperatorTok{)} \OperatorTok{==}\NormalTok{ WG }\OperatorTok{*} \DecValTok{4} \OperatorTok{{-}} \DecValTok{1}\OperatorTok{)} \OperatorTok{\{}     \CommentTok{// the last of the 8 warps to finish with this slot...}
+        \OperatorTok{*}\NormalTok{q }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}
+\NormalTok{        issue}\OperatorTok{(}\NormalTok{i }\OperatorTok{+}\NormalTok{ STAGES}\OperatorTok{);}                   \CommentTok{// ...issues the TMA loads that refill it}
+    \OperatorTok{\}}
+\OperatorTok{\};}
+\KeywordTok{auto}\NormalTok{ issue }\OperatorTok{=} \OperatorTok{[\&](}\DataTypeTok{int}\NormalTok{ i}\OperatorTok{)} \OperatorTok{\{}                    \CommentTok{// loads of ring iteration i: its tile, pass and k follow from i}
+    \OperatorTok{...}
+\NormalTok{    mbar\_arrive\_expect\_tx}\OperatorTok{(}\NormalTok{full }\OperatorTok{+}\NormalTok{ s}\OperatorTok{,} \ExtensionTok{SLOT}\OperatorTok{);}   \CommentTok{// this barrier completes when 48 KB have landed}
+\NormalTok{    tma\_load\_2d}\OperatorTok{(}\NormalTok{p}\OperatorTok{,}\NormalTok{ w}\OperatorTok{,}\NormalTok{ full }\OperatorTok{+}\NormalTok{ s}\OperatorTok{,}\NormalTok{ k}\OperatorTok{,}\NormalTok{ col}\OperatorTok{);}                \CommentTok{// 256 x 64 of the weight}
+\NormalTok{    tma\_load\_2d}\OperatorTok{(}\NormalTok{p }\OperatorTok{+}\NormalTok{ B\_BYTES}\OperatorTok{,}\NormalTok{ in}\OperatorTok{,}\NormalTok{ full }\OperatorTok{+}\NormalTok{ s}\OperatorTok{,}\NormalTok{ k}\OperatorTok{,}\NormalTok{ row}\OperatorTok{);}     \CommentTok{// 128 x 64 of x}
+\OperatorTok{\};}
+\end{Highlighting}
+\end{Shaded}
+
+No registers or threads go to a producer, so all 256 threads do math.
+The atomic counter is in shared memory and costs a few cycles per slot,
+against 1024 cycles of math per slot.
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={The
+ring in steady state (illustrative timing). While the warpgroups run
+WGMMAs on slot k, the loads of slots k+1 to k+3 are in flight. When the
+last warp finishes slot k, it issues the load of slot k+4 into the same
+buffer.}]{figures/pipeline.pdf}
+\caption{The ring in steady state (illustrative timing). While the
+warpgroups run WGMMAs on slot k, the loads of slots k+1 to k+3 are in
+flight. When the last warp finishes slot k, it issues the load of slot
+k+4 into the same buffer.}
+\end{figure}
+
+The number of slots was measured: with 2 slots the tensor cores were
+busy 55\% of the time, with 3 slots 86\%, and with 4 slots 98\%. Four
+slots plus the epilogue buffers fill 224 KB of the 227 KB a CTA can use.
+
+\subsection{The main loop: two warpgroups, one WGMMA
+each}\label{the-main-loop-two-warpgroups-one-wgmma-each}
+
+The CTA's 256 threads form two warpgroups, and each owns 64 rows of the
+128-row tile. For each slot, each warpgroup issues four
+\texttt{m64n256k16} WGMMAs, one per 16 of the 64 values of K, reading
+its half of the \(x\) slice and the whole weight slice straight from
+shared memory:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ k }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ k }\OperatorTok{\textless{}}\NormalTok{ NK}\OperatorTok{;} \OperatorTok{++}\NormalTok{k}\OperatorTok{,} \OperatorTok{++}\NormalTok{it}\OperatorTok{)} \OperatorTok{\{}
+    \AttributeTok{const} \DataTypeTok{int}\NormalTok{ s }\OperatorTok{=}\NormalTok{ it }\OperatorTok{\%}\NormalTok{ STAGES}\OperatorTok{;}
+\NormalTok{    mbar\_wait}\OperatorTok{(}\NormalTok{full }\OperatorTok{+}\NormalTok{ s}\OperatorTok{,} \OperatorTok{(}\NormalTok{it }\OperatorTok{/}\NormalTok{ STAGES}\OperatorTok{)} \OperatorTok{\&} \DecValTok{1}\OperatorTok{);}                       \CommentTok{// slot s has arrived}
+    \AttributeTok{const} \DataTypeTok{uint64\_t}\NormalTok{ db }\OperatorTok{=}\NormalTok{ wgmma\_desc}\OperatorTok{(}\NormalTok{sm }\OperatorTok{+}\NormalTok{ s }\OperatorTok{*} \ExtensionTok{SLOT}\OperatorTok{);}                 \CommentTok{// weight slice, 256 x 64}
+    \AttributeTok{const} \DataTypeTok{uint64\_t}\NormalTok{ da }\OperatorTok{=}\NormalTok{ wgmma\_desc}\OperatorTok{(}\NormalTok{sm }\OperatorTok{+}\NormalTok{ s }\OperatorTok{*} \ExtensionTok{SLOT} \OperatorTok{+}\NormalTok{ B\_BYTES }\OperatorTok{+}\NormalTok{ wg }\OperatorTok{*} \DecValTok{64} \OperatorTok{*}\NormalTok{ BK }\OperatorTok{*} \DecValTok{2}\OperatorTok{);}   \CommentTok{// this WG\textquotesingle{}s 64 rows of x}
+\NormalTok{    wgmma\_fence}\OperatorTok{();}
+    \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ j }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ j }\OperatorTok{\textless{}} \DecValTok{4}\OperatorTok{;} \OperatorTok{++}\NormalTok{j}\OperatorTok{)}                                    \CommentTok{// 4 x (64 x 256 x 16)}
+\NormalTok{        wgmma\_m64n256k16}\OperatorTok{(}\NormalTok{d}\OperatorTok{,}\NormalTok{ da }\OperatorTok{+}\NormalTok{ j }\OperatorTok{*} \DecValTok{2}\OperatorTok{,}\NormalTok{ db }\OperatorTok{+}\NormalTok{ j }\OperatorTok{*} \DecValTok{2}\OperatorTok{,}\NormalTok{ j }\OperatorTok{?} \DecValTok{1} \OperatorTok{:}\NormalTok{ k }\OperatorTok{!=} \DecValTok{0}\OperatorTok{);}
+\NormalTok{    wgmma\_commit}\OperatorTok{();}
+    \ControlFlowTok{if} \OperatorTok{(}\NormalTok{k}\OperatorTok{)} \OperatorTok{\{}
+\NormalTok{        wgmma\_wait}\OperatorTok{\textless{}}\DecValTok{1}\OperatorTok{\textgreater{}();}                                           \CommentTok{// the previous slot\textquotesingle{}s WGMMAs are done...}
+        \ControlFlowTok{if} \OperatorTok{(}\NormalTok{lane }\OperatorTok{==} \DecValTok{0}\OperatorTok{)}\NormalTok{ release}\OperatorTok{(}\NormalTok{it }\OperatorTok{{-}} \DecValTok{1}\OperatorTok{);}                            \CommentTok{// ...so it can be refilled}
+    \OperatorTok{\}}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{wgmma\_wait\textless{}1\textgreater{}} waits until at most one
+group of WGMMAs is still running. So the tensor cores always have the
+current slot's work queued while the warp releases the previous slot:
+issuing and computing overlap.
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Left:
+the 128 × 256 tile is split between the two warpgroups, 64 rows each.
+Right: the register budget of one thread. The gate/up kernel uses all
+255 registers the hardware allows, with no
+spills.}]{figures/registers.pdf}
+\caption{Left: the 128 × 256 tile is split between the two warpgroups,
+64 rows each. Right: the register budget of one thread. The gate/up
+kernel uses all 255 registers the hardware allows, with no spills.}
+\end{figure}
+
+The accumulator of a \(64 \times 256\) FP32 tile spread over 128 threads
+is 128 registers per thread. That is half the register file before any
+address is computed, and it is why 256 is the widest tile a warpgroup
+can hold.
+
+\subsection{Gate and up in one tile, SiLU in
+registers}\label{gate-and-up-in-one-tile-silu-in-registers}
+
+This is the fusion the compiler could not do. The gate/up kernel
+computes \emph{both} GEMMs for the same 128 × 256 output tile, one after
+the other: 64 steps for \texttt{gate}, then 64 steps for \texttt{up},
+using the same ring. Between the two passes the gate accumulator is
+turned into \(\mathrm{SiLU}(g)\), rounded to bf16, and packed two values
+per register:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ControlFlowTok{if} \OperatorTok{(}\NormalTok{op }\OperatorTok{==} \DecValTok{0}\OperatorTok{)} \OperatorTok{\{}                                   \CommentTok{// after the gate pass: keep silu(r * g) in registers}
+    \ControlFlowTok{for} \OperatorTok{(}\DataTypeTok{int}\NormalTok{ e }\OperatorTok{=} \DecValTok{0}\OperatorTok{;}\NormalTok{ e }\OperatorTok{\textless{}} \DecValTok{64}\OperatorTok{;} \OperatorTok{++}\NormalTok{e}\OperatorTok{)} \OperatorTok{\{}
+        \AttributeTok{const} \DataTypeTok{float}\NormalTok{ sc }\OperatorTok{=}\NormalTok{ rs}\OperatorTok{[}\NormalTok{e }\OperatorTok{\&} \DecValTok{1}\OperatorTok{];}              \CommentTok{// RMSNorm scale of this thread\textquotesingle{}s row}
+\NormalTok{        g}\OperatorTok{[}\NormalTok{e}\OperatorTok{]} \OperatorTok{=}\NormalTok{ pack\_bf16}\OperatorTok{(}\NormalTok{silu}\OperatorTok{(}\NormalTok{d}\OperatorTok{[}\DecValTok{2} \OperatorTok{*}\NormalTok{ e}\OperatorTok{]} \OperatorTok{*}\NormalTok{ sc}\OperatorTok{),}\NormalTok{ silu}\OperatorTok{(}\NormalTok{d}\OperatorTok{[}\DecValTok{2} \OperatorTok{*}\NormalTok{ e }\OperatorTok{+} \DecValTok{1}\OperatorTok{]} \OperatorTok{*}\NormalTok{ sc}\OperatorTok{));}
+    \OperatorTok{\}}
+    \ControlFlowTok{continue}\OperatorTok{;}                                    \CommentTok{// start the up pass; the accumulator d is reused}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+After the up pass, the epilogue multiplies the two and writes only
+\(h\):
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={The
+life of one gate/up tile. The gate values never leave the SM, and
+neither does up.}]{figures/gateup.pdf}
+\caption{The life of one gate/up tile. The gate values never leave the
+SM, and neither does up.}
+\end{figure}
+
+Keeping \texttt{g} in registers costs 64 more registers per thread,
+which is why the kernel ends up at exactly 255. The alternative, parking
+it in shared memory, takes 64 KB, more than one ring slot, and the ring
+would drop to 3 slots. An earlier version did exactly that, and it was
+slower.
+
+Both passes read the same 128 rows of \(x\). On the second pass those
+rows come from L2, because the gate pass has just loaded them.
+
+\subsection{A cheaper SiLU}\label{a-cheaper-silu}
+
+An epilogue should be short compared with the 64 k-steps before it. In
+an earlier version the gate/up epilogue took 12,900 cycles against 1,800
+for down. Cycle counters placed inside the kernel traced the difference
+to SiLU's division: \texttt{x\ /\ (1\ +\ exp(-x))} in CUDA C++ compiles
+to an IEEE-correct division, a multi-instruction sequence with a slow
+path. The kernel uses the single-instruction approximations instead:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{// SiLU with single{-}instruction approximations (\textasciitilde{}1e{-}7 relative, far below bf16 precision).}
+\NormalTok{\_\_device\_\_ \_\_forceinline\_\_ }\DataTypeTok{float}\NormalTok{ silu}\OperatorTok{(}\DataTypeTok{float}\NormalTok{ v}\OperatorTok{)} \OperatorTok{\{}
+    \DataTypeTok{float}\NormalTok{ e}\OperatorTok{,}\NormalTok{ r}\OperatorTok{;}
+    \KeywordTok{asm} \AttributeTok{volatile}\OperatorTok{(}\StringTok{"ex2.approx.ftz.f32 \%0, \%1;"} \OperatorTok{:} \StringTok{"=f"}\OperatorTok{(}\NormalTok{e}\OperatorTok{)} \OperatorTok{:} \StringTok{"f"}\OperatorTok{(}\NormalTok{v }\OperatorTok{*} \OperatorTok{{-}}\FloatTok{1.44269504}\BuiltInTok{f}\OperatorTok{));}   \CommentTok{// 2\^{}({-}v log2 e) = e\^{}{-}v}
+    \KeywordTok{asm} \AttributeTok{volatile}\OperatorTok{(}\StringTok{"rcp.approx.ftz.f32 \%0, \%1;"} \OperatorTok{:} \StringTok{"=f"}\OperatorTok{(}\NormalTok{r}\OperatorTok{)} \OperatorTok{:} \StringTok{"f"}\OperatorTok{(}\FloatTok{1.}\BuiltInTok{f} \OperatorTok{+}\NormalTok{ e}\OperatorTok{));}            \CommentTok{// 1 / (1 + e\^{}{-}v)}
+    \ControlFlowTok{return}\NormalTok{ v }\OperatorTok{*}\NormalTok{ r}\OperatorTok{;}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+This is the same choice Triton made for its own SiLU kernel above
+(\texttt{MUFU.EX2}, \texttt{MUFU.RCP}). The result is rounded to bf16
+immediately, so the approximation error (about \(10^{-7}\) relative) is
+invisible. With this change the gate/up epilogue takes 4.4\% of the
+kernel's time, and the down epilogue 1\%.
+
+\subsection{Writing the tile: swizzled shared memory and TMA
+stores}\label{writing-the-tile-swizzled-shared-memory-and-tma-stores}
+
+At the end of a tile, each thread holds 128 FP32 values spread across
+rows in the WGMMA's accumulator layout. The kernel converts them to
+bf16, writes them into a \(64 \times 64\) staging box in shared memory,
+and has one thread issue a TMA store of the box to global memory. Four
+boxes make up the 256 columns, and they go through a two-entry buffer so
+that writing the next box overlaps the store of the previous one.
+
+Shared memory has 32 banks of 4 bytes. If every row of a tile started at
+bank 0, the eight threads writing the same column of eight rows would
+all hit the same banks and be serialized. TMA and WGMMA both support a
+\emph{128-byte swizzle}: the 16-byte chunk \(i\) of row \(r\) is stored
+at position \(i \oplus (r \bmod 8)\). The epilogue writes with the same
+formula, \texttt{(i\ \^{}\ (r\ \&\ 7))\ *\ 16}, so neither the writes
+nor the TMA reads conflict:
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\linewidth,height=\textheight,keepaspectratio,alt={Left:
+without swizzling, chunk i of every row sits in the same bank group.
+Right: with the 128-byte swizzle, the eight rows of any column are
+spread over all eight bank groups.}]{figures/swizzle.pdf}
+\caption{Left: without swizzling, chunk i of every row sits in the same
+bank group. Right: with the 128-byte swizzle, the eight rows of any
+column are spread over all eight bank groups.}
+\end{figure}
+
+The same swizzle is set in the tensor maps for the operand loads, so
+WGMMA reads its operands without conflicts too.
+
+\subsection{Scheduling tiles for L2
+reuse}\label{scheduling-tiles-for-l2-reuse}
+
+132 CTAs work on 132 tiles at a time. Which 132 matters. In row-major
+order, the first wave covers about 3 rows of tiles across all 48 column
+tiles, so it reads \emph{all} of \(W_g\) and \(W_u\) from HBM at once.
+Every later wave does the same, and the 192 MB of gate and up weights
+cannot stay in the 50 MB L2.
+
+The kernel instead walks the tiles in groups of 16 row tiles, going down
+a column of 16 before moving right. A wave then covers 16 token rows and
+about 9 weight tiles, so each weight tile read from HBM is used by 16
+SMs while it is in L2.
+
+\begin{figure}
+\centering
+\includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Which
+tiles the first 132 CTAs work on, at S = 4096 (gate/up, 32 × 48 tiles).
+Row-major order reads every weight tile in the first wave; grouping by
+16 rows reads 9.}]{figures/raster.pdf}
+\caption{Which tiles the first 132 CTAs work on, at S = 4096 (gate/up,
+32 × 48 tiles). Row-major order reads every weight tile in the first
+wave; grouping by 16 rows reads 9.}
+\end{figure}
+
+Measured at \(S = 4096\), this cut the gate/up phase's HBM reads from
+1.05 GB to 0.78 GB. Groups of 8 rows were worse (1.06 GB): too many
+columns per wave.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{auto}\NormalTok{ locate }\OperatorTok{=} \OperatorTok{[\&](}\DataTypeTok{int}\NormalTok{ t}\OperatorTok{,} \DataTypeTok{int} \OperatorTok{\&}\NormalTok{row}\OperatorTok{,} \DataTypeTok{int} \OperatorTok{\&}\NormalTok{col}\OperatorTok{)} \OperatorTok{\{}        \CommentTok{// tile index {-}\textgreater{} first output row / column}
+    \AttributeTok{const} \DataTypeTok{int}\NormalTok{ g }\OperatorTok{=}\NormalTok{ t }\OperatorTok{/} \OperatorTok{(}\NormalTok{args}\OperatorTok{.}\NormalTok{group }\OperatorTok{*}\NormalTok{ COLS}\OperatorTok{),}\NormalTok{ in }\OperatorTok{=}\NormalTok{ t }\OperatorTok{{-}}\NormalTok{ g }\OperatorTok{*}\NormalTok{ args}\OperatorTok{.}\NormalTok{group }\OperatorTok{*}\NormalTok{ COLS}\OperatorTok{;}
+    \AttributeTok{const} \DataTypeTok{int}\NormalTok{ n }\OperatorTok{=}\NormalTok{ min}\OperatorTok{(}\NormalTok{args}\OperatorTok{.}\NormalTok{group}\OperatorTok{,}\NormalTok{ rows }\OperatorTok{{-}}\NormalTok{ g }\OperatorTok{*}\NormalTok{ args}\OperatorTok{.}\NormalTok{group}\OperatorTok{);}
+\NormalTok{    row }\OperatorTok{=} \OperatorTok{(}\NormalTok{g }\OperatorTok{*}\NormalTok{ args}\OperatorTok{.}\NormalTok{group }\OperatorTok{+}\NormalTok{ in }\OperatorTok{\%}\NormalTok{ n}\OperatorTok{)} \OperatorTok{*}\NormalTok{ TM}\OperatorTok{;}             \CommentTok{// down a column of \textasciigrave{}group\textasciigrave{} row tiles...}
+\NormalTok{    col }\OperatorTok{=}\NormalTok{ in }\OperatorTok{/}\NormalTok{ n }\OperatorTok{*}\NormalTok{ BN}\OperatorTok{;}                                \CommentTok{// ...then the next column}
+\OperatorTok{\};}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{Short prompts: K-split}\label{short-prompts-k-split}
+
+At \(S = 1024\) the down phase has only \(8 \times 16 = 128\) tiles for
+132 SMs, and at \(S = 512\) only 64. The kernel can split each tile's K
+loop over 2 or 4 CTAs, which write FP32 partial sums to a scratch buffer
+and signal a counter; the last one adds them up and runs the epilogue. A
+small cost model (tile count, waves, and the measured overhead of
+combining) picks the split per phase. At the lengths in this post, the
+model only chooses a split below about 1K tokens.
+
+\subsection{Fusing RMSNorm: fold the weight, scale in the
+epilogue}\label{fusing-rmsnorm-fold-the-weight-scale-in-the-epilogue}
+
+RMSNorm multiplies row \(i\) by a scalar \(r_i\) and column \(j\) by a
+weight \(w_j\). Both commute with the matmul:
+
+\[n\,W^\top = \operatorname{diag}(r)\; x \,\operatorname{diag}(w)\, W^\top = \operatorname{diag}(r)\,\bigl(x\, W'^\top\bigr),
+\qquad W' = W \operatorname{diag}(w).\]
+
+So the norm weight is folded into \(W_g\) and \(W_u\) once, when the
+model is loaded (\(W'_{kj} = W_{kj}\, w_j\), rounded to bf16), and the
+gate/up kernel reads \(x\) directly. The per-row scale \(r\) comes from
+a 9 µs kernel and is applied to the accumulator in the epilogue,
+\emph{before} SiLU, as in the SiLU code above. The normalized tensor
+\(n\) is never written or read.
+
+This is not bit-identical to the reference: Hugging Face rounds
+\(x \cdot r\) to bf16 and then multiplies by \(w\), while the folded
+version rounds \(W \cdot w\) once and applies \(r\) in FP32. Measured
+against an FP32 reference, the folded version is as accurate as the
+reference rounding order (see Correctness). It costs about 0.5\% of
+gate/up throughput for the extra multiply, and loads two floats per
+thread per tile.
+
+\subsection{Fusing the residual: let the TMA engine
+add}\label{fusing-the-residual-let-the-tma-engine-add}
+
+The last piece is \(y = x + h W_d^\top\). It took three attempts,
+measured with cycle counters inside the down kernel:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Load \(x\) in the epilogue.} Each thread reads the residual
+  values for its 128 outputs from global memory and adds them before
+  rounding. The loads are scattered in the WGMMA accumulator layout and
+  the epilogue waits for them: the tensor cores' share of the down
+  kernel's time fell from 94\% to 81\%.
+\item
+  \textbf{Start the accumulator at \(x\).} Load the residual into the
+  accumulator registers before the first k-step, so the WGMMAs add onto
+  it. Worse still: every tile now starts with a dependent global load
+  before its first WGMMA, and the pipeline stalls at the start of each
+  tile: 57\%.
+\item
+  \textbf{TMA reduce-add.} The store of each \(64 \times 64\) box
+  becomes a \emph{reduction} into the residual tensor:
+\end{enumerate}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ControlFlowTok{if} \KeywordTok{constexpr} \OperatorTok{(}\NormalTok{V }\OperatorTok{==}\NormalTok{ DOWN }\OperatorTok{\&\&}\NormalTok{ FUSE}\OperatorTok{)}\NormalTok{ tma\_reduce\_add\_2d}\OperatorTok{(\&}\NormalTok{args}\OperatorTok{.}\NormalTok{ybox}\OperatorTok{,}\NormalTok{ buf}\OperatorTok{,}\NormalTok{ col }\OperatorTok{+}\NormalTok{ c }\OperatorTok{*} \DecValTok{64}\OperatorTok{,}\NormalTok{ row}\OperatorTok{);}  \CommentTok{// y += box}
+\ControlFlowTok{else}\NormalTok{ tma\_store\_2d}\OperatorTok{(}\NormalTok{V }\OperatorTok{==}\NormalTok{ DOWN }\OperatorTok{?} \OperatorTok{\&}\NormalTok{args}\OperatorTok{.}\NormalTok{ybox }\OperatorTok{:} \OperatorTok{\&}\NormalTok{args}\OperatorTok{.}\NormalTok{hbox}\OperatorTok{,}\NormalTok{ buf}\OperatorTok{,}\NormalTok{ col }\OperatorTok{+}\NormalTok{ c }\OperatorTok{*} \DecValTok{64}\OperatorTok{,}\NormalTok{ row}\OperatorTok{);}          \CommentTok{// y  = box}
+
+\CommentTok{// ptx.h}
+\KeywordTok{asm} \AttributeTok{volatile}\OperatorTok{(}\StringTok{"cp.reduce.async.bulk.tensor.2d.global.shared::cta.add.tile.bulk\_group [\%0, \{\%2, \%3\}], [\%1];"}
+             \OperatorTok{::} \StringTok{"l"}\OperatorTok{(}\NormalTok{map}\OperatorTok{),} \StringTok{"r"}\OperatorTok{(}\NormalTok{smem\_addr}\OperatorTok{(}\NormalTok{src}\OperatorTok{)),} \StringTok{"r"}\OperatorTok{(}\NormalTok{c0}\OperatorTok{),} \StringTok{"r"}\OperatorTok{(}\NormalTok{c1}\OperatorTok{)} \OperatorTok{:} \StringTok{"memory"}\OperatorTok{);}
+\end{Highlighting}
+\end{Shaded}
+
+The copy engine reads the residual, adds the tile in bf16, and writes it
+back, asynchronously and without any thread waiting. The epilogue's
+instructions are identical to the store version. Efficiency: 93.9\%
+against 94.0\% with no residual at all. The residual is free.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio,alt={Down-kernel
+efficiency (the share of each tile's time that the tensor cores are
+busy) for the three ways of adding the residual.}]{figures/residual.pdf}
+\caption{Down-kernel efficiency (the share of each tile's time that the
+tensor cores are busy) for the three ways of adding the residual.}
+\end{figure}
+
+The catch is that the result lands \emph{in} the residual tensor: \(y\)
+overwrites \(x\). An inference engine wants exactly that, since the
+residual stream is updated in place layer after layer, and it is what
+the ``in place'' variant does. For an out-of-place call the wrapper
+first copies \(x\) to a new tensor, which costs 58 µs at \(S = 4096\)
+(3\%). The rounding matches Hugging Face:
+\(\mathrm{bf16}(x + \mathrm{bf16}(\text{mlp}))\).
+
+The ablation confirms that both fusions are nearly free. At
+\(S = 4096\):
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+fused & block ms & gate/up efficiency & down efficiency \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+neither (the earlier kernel) & 1.889 & 91.1\% & 94.0\% \\
+residual only & 1.888 & 91.2\% & 93.9\% \\
+norm scale only & 1.899 & 90.0\% & 94.0\% \\
+both (shipped) & 1.901 & 90.0\% & 93.9\% \\
+\end{longtable}
+}
+
+Here ``efficiency'' is the ideal tensor-core time for a CTA's tiles
+divided by its measured time. It includes waiting for loads, epilogues,
+and the imbalance of 11.6 tiles per SM. This table and the cycle
+counters were measured in their own runs, so their absolute times differ
+slightly from the benchmark tables.
+
+\subsection{The host side}\label{the-host-side}
+
+The Python wrapper is small. Folding happens once in the constructor:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{class}\NormalTok{ FusedMLPBlock(nn.Module):}
+    \KeywordTok{def} \FunctionTok{\_\_init\_\_}\NormalTok{(}\VariableTok{self}\NormalTok{, gate, up, down, norm\_w, eps, fold\_norm}\OperatorTok{=}\VariableTok{True}\NormalTok{, inplace}\OperatorTok{=}\VariableTok{False}\NormalTok{):}
+\NormalTok{        ...}
+        \ControlFlowTok{if}\NormalTok{ fold\_norm:}
+\NormalTok{            w }\OperatorTok{=}\NormalTok{ norm\_w.}\BuiltInTok{float}\NormalTok{()[}\VariableTok{None}\NormalTok{, :]}
+\NormalTok{            gate }\OperatorTok{=}\NormalTok{ (gate.}\BuiltInTok{float}\NormalTok{() }\OperatorTok{*}\NormalTok{ w).to(torch.bfloat16)      }\CommentTok{\# W\textquotesingle{} = W diag(w), once at load time}
+\NormalTok{            up }\OperatorTok{=}\NormalTok{ (up.}\BuiltInTok{float}\NormalTok{() }\OperatorTok{*}\NormalTok{ w).to(torch.bfloat16)}
+
+    \KeywordTok{def}\NormalTok{ forward(}\VariableTok{self}\NormalTok{, x):}
+\NormalTok{        x2 }\OperatorTok{=}\NormalTok{ x.reshape(}\OperatorTok{{-}}\DecValTok{1}\NormalTok{, x.shape[}\OperatorTok{{-}}\DecValTok{1}\NormalTok{]).contiguous()}
+\NormalTok{        res }\OperatorTok{=}\NormalTok{ x2 }\ControlFlowTok{if} \VariableTok{self}\NormalTok{.inplace }\ControlFlowTok{else}\NormalTok{ x2.clone()              }\CommentTok{\# the down kernel reduce{-}adds into res}
+\NormalTok{        r }\OperatorTok{=}\NormalTok{ E.rms\_scale(x2, }\VariableTok{self}\NormalTok{.eps)                         }\CommentTok{\# [S] float32}
+        \ControlFlowTok{return}\NormalTok{ E.mlp\_forward(x2, }\VariableTok{self}\NormalTok{.gate, }\VariableTok{self}\NormalTok{.up, }\VariableTok{self}\NormalTok{.down, r, res)[}\DecValTok{0}\NormalTok{].view\_as(x)}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{mlp\_forward} builds the TMA descriptors
+(\texttt{cuTensorMapEncodeTiled}) for \(x\), the three weights, \(h\)
+and \(y\), chooses the K-split, and launches the two phases on the
+current stream. The extension is JIT-compiled with
+\texttt{torch.utils.cpp\_extension.load} for \texttt{sm\_90a}. Both
+kernels compile with no register spills.
+
+\section{Results}\label{results}
+
+\subsection{Latency and throughput}\label{latency-and-throughput}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1250}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+S
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+eager
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+compile
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+max-autotune
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+cuBLAS, 3 GEMMs
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+custom
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\textbf{custom, in place}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+custom, unfused norm
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1024 & 0.699 & 0.512 & -- & 0.484 & 0.481 & \textbf{0.469} & 0.488 \\
+2048 & 1.363 & 1.005 & -- & 0.954 & 0.956 & \textbf{0.933} & 0.960 \\
+4096 & 2.690 & 1.994 & 1.998 & 1.897 & 1.932 & \textbf{1.874} & 1.933 \\
+8192 & 5.324 & 3.965 & 3.956 & 3.767 & 3.877 & \textbf{3.799} & 3.876 \\
+16384 & 10.643 & 7.951 & -- & 7.574 & 7.664 & \textbf{7.606} & 7.683 \\
+\end{longtable}
+}
+
+Milliseconds per call. max-autotune was compiled only at 4096 and 8192,
+because each length takes a minute of autotuning.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\linewidth,height=\textheight,keepaspectratio,alt={Throughput,
+counting only the matmul FLOPs (6 · S · 4096 ·
+12288).}]{figures/tflops.pdf}
+\caption{Throughput, counting only the matmul FLOPs (6 · S · 4096 ·
+12288).}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.9\linewidth,height=\textheight,keepaspectratio,alt={Speed-up
+over eager PyTorch.}]{figures/speedup.pdf}
+\caption{Speed-up over eager PyTorch.}
+\end{figure}
+
+\begin{itemize}
+\tightlist
+\item
+  The custom block in place is \textbf{4--8\% faster than
+  \texttt{torch.compile}} at every length, and \textbf{1.40--1.49×
+  faster than eager}.
+\item
+  It is \textbf{faster than cuBLAS doing only the three matmuls} by
+  1--3\% up to \(S = 4096\), while also doing the norm, SiLU and
+  residual. At 8K and 16K tokens cuBLAS is ahead by 0.5--0.8\%, inside
+  the run-to-run spread of 1--2.4\% for those runs.
+\item
+  The out-of-place version pays for the copy of \(x\), and the
+  unfused-norm version pays for a 22 µs RMSNorm kernel. Both still beat
+  \texttt{torch.compile} by 3--6\%.
+\end{itemize}
+
+\subsection{Peak memory}\label{peak-memory}
+
+Peak memory is measured with \texttt{torch.cuda.max\_memory\_allocated}
+around one call, after a warm-up call, and reported above what was
+already allocated (the weights and the input). It counts live tensors,
+not the caching allocator's reserve, so it is the working set the call
+really needs. All variants scale linearly with \(S\):
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+MiB & S = 1024 & 4096 & 8192 & 16384 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+eager & 176 & 704 & 1408 & 2816 \\
+\texttt{torch.compile} & 88 & 256 & 480 & 928 \\
+max-autotune & -- & 256 & 480 & -- \\
+custom, unfused norm & 40 & 160 & 320 & 640 \\
+custom (out of place) & 32 & 128 & 256 & 512 \\
+\textbf{custom (in place)} & \textbf{24} & \textbf{96} & \textbf{192} &
+\textbf{384} \\
+\end{longtable}
+}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.9\linewidth,height=\textheight,keepaspectratio,alt={Peak
+memory of one call above weights and input.}]{figures/memory.pdf}
+\caption{Peak memory of one call above weights and input.}
+\end{figure}
+
+Each number can be accounted for from the code, tensor by tensor (sizes
+at \(S = 4096\)):
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Eager, 704 MiB}, is reached inside \texttt{silu}. At the
+  division, the gate output (96 MiB), its FP32 copy (192), the
+  denominator \(1 + e^{-g}\) (192) and the quotient (192) are all alive,
+  together with the normalized input \(n\) (32).
+\item
+  \textbf{\texttt{torch.compile}, 256 MiB}: after both GEMMs, \(n\)
+  (32), \(g\) (96) and \(u\) (96) are alive at once, 224 MiB. The memory
+  planner reuses buffers after that, so this is the peak. The remaining
+  32 MiB is the same at every length, so it is not an activation; it
+  appears only in the compiled variants, and we did not track down which
+  allocation it is.
+\item
+  \textbf{Custom, in place, 96 MiB}: only \(h\) (96 MiB) and the row
+  scales (16 KB). \(n\), \(g\) and \(u\) never exist, and \(y\) is
+  written into \(x\).
+\item
+  \textbf{Custom, out of place, 128 MiB}: \(h\) plus the copy of \(x\)
+  that becomes \(y\). The unfused-norm version adds \(n\) (32).
+\end{itemize}
+
+So the in-place kernel needs 2.7× less working memory than
+\texttt{torch.compile} and 7.3× less than eager. During a long prefill
+that memory is otherwise available to the KV cache.
+
+\subsection{Correctness}\label{correctness}
+
+Each variant is compared with the same block computed in FP32 (no TF32),
+on real weights and random inputs, at \(S\) = 96, 200, 1000, 4096 and
+8192 (covering the K-split paths and a partial last tile). The error is
+the relative Frobenius norm, for \(y\) and for the MLP's contribution
+\(y - x\) alone:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+S = 4096 & \(y\) & \(y - x\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+eager PyTorch & 1.71e-3 & 1.67e-2 \\
+custom (folded norm, out of place) & 1.69e-3 & 1.66e-2 \\
+custom (folded norm, in place) & 1.69e-3 & 1.66e-2 \\
+custom (unfused norm) & 1.70e-3 & 1.67e-2 \\
+\end{longtable}
+}
+
+The numbers are the same to two digits at every length tested. The error
+of \(y - x\) is dominated by the rounding of the MLP output and of \(y\)
+to bf16, which every implementation has to do. The folded norm is, if
+anything, marginally more accurate than the reference rounding order.
+The test also checks that the in-place variant really updates its input,
+that the out-of-place variant leaves it untouched, and that repeated
+calls are bitwise identical.
+
+\section{Why it stops at 660 TFLOP/s}\label{why-it-stops-at-660-tflops}
+
+The tensor cores are busy 90--94\% of each kernel's run time, and the
+whole call reaches 660 TFLOP/s. That is only 78\% of the 850 TFLOP/s
+that the same GPU reaches with operands already in shared memory. So
+where does the rest go?
+
+Not into waiting. The H200 is limited by power:
+
+\begin{figure}
+\centering
+\includegraphics[width=0.95\linewidth,height=\textheight,keepaspectratio,alt={Power
+and SM clock during the benchmark job. Under load the GPU sits at its
+700 W cap, and the clock drops from 1980 MHz to about 1470
+MHz.}]{figures/power.pdf}
+\caption{Power and SM clock during the benchmark job. Under load the GPU
+sits at its 700 W cap, and the clock drops from 1980 MHz to about 1470
+MHz.}
+\end{figure}
+
+While the benchmarks ran, the GPU drew 695 W on average against a 700 W
+limit, and \texttt{nvidia-smi} reported the software power cap as the
+active throttle reason in 741 of 745 samples. The SM clock averaged 1468
+MHz, with a maximum of 1980 MHz.
+
+When power is the limit, time is energy divided by 700 W, and energy is
+spent on arithmetic \emph{and} on moving data. Microbenchmarks on this
+GPU give about 0.82 pJ per tensor-core FLOP, about 17 J per TB moved
+from L2 to the SMs, and about 79 J per TB of HBM traffic. At
+\(S = 4096\) the block does 1.24 TFLOP (1.01 J), moves 14.5 GB from L2
+into shared memory (0.25 J), and reads about 1.3 GB from HBM (0.1 J).
+That is about 1.35 J, or 1.9 ms at 700 W: the time we measure. Each byte
+that crosses from L2 into shared memory costs energy, and that energy
+comes out of the tensor cores' clock.
+
+This changes what ``optimization'' means at this point. Better
+scheduling cannot help: the cycles are nearly all used. What could help
+is moving fewer bytes for the same FLOPs. The ideas that were tried did
+not pay:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Larger tiles} (192 × 256) need less L2 traffic per FLOP but
+  leave room for only 2--3 ring slots, and the tensor cores starve.
+\item
+  \textbf{Multicast} (pairs of SMs sharing one copy of each weight
+  slice, over Hopper's thread-block clusters) would cut L2 reads of the
+  weights by half. In the implementation that was tried, multicast
+  delivery saturated at 4--5 TB/s and throughput halved.
+\item
+  \textbf{Better rasterization} already cut HBM reads by a quarter; the
+  energy model says the rest is worth at most about 3\%.
+\end{itemize}
+
+\section{Summary}\label{summary}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+& eager & \texttt{torch.compile} & custom \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+kernels per call & 20 & 6 & 3 \\
+GPU time outside matmuls (S = 4096) & 870 µs & 111 µs & 9 µs \\
+compulsory HBM traffic (S = 4096) & 4.1 GB & 1.2 GB & 0.64 GB \\
+peak extra memory (S = 4096) & 704 MiB & 256 MiB & 96 MiB \\
+ms per call (S = 4096) & 2.690 & 1.994 & 1.874 \\
+\end{longtable}
+}
+
+\texttt{torch.compile} does most of what a person would do: it fuses
+every chain of elementwise ops into one kernel, runs it at memory
+bandwidth, reuses buffers, and picks the fastest matmul available,
+either cuBLAS or its own Triton template. For this block that is 1.35×
+faster than eager, for one line of code.
+
+The remaining 4--8\% needs knowledge the compiler does not use: that two
+GEMMs share their input and their output tile, that a per-row scale
+commutes with a matmul, and that Hopper's copy engine can do an add.
+Getting there also required a matmul as fast as cuBLAS, built from
+WGMMA, TMA and a carefully sized pipeline. And after all that, the
+ceiling is set by the power supply: the last few percent are in the
+bytes, not in the FLOPs.
+
+A remaining idea: launch the 9 µs row-scale kernel with programmatic
+dependent launch, so it overlaps the start of the gate/up kernel. That
+is worth about 0.5\%, the size of the measurement noise.
+
+\section{Reproducing}\label{reproducing}
+
+All code and logs are in the repository.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# environment: PyTorch 2.16 (CUDA 13.2), one H100/H200, Qwen3{-}8B weights in the Hugging Face cache}
+\ExtensionTok{python} \AttributeTok{{-}m}\NormalTok{ cuda\_mlp.qwen3\_mlp                      }\CommentTok{\# JIT{-}build the extension (sm\_90a)}
+\ExtensionTok{python} \AttributeTok{{-}m}\NormalTok{ cuda\_mlp.bench check                    }\CommentTok{\# correctness vs FP32}
+\ExtensionTok{python} \AttributeTok{{-}m}\NormalTok{ cuda\_mlp.bench all }\AttributeTok{{-}{-}out}\NormalTok{ results/h200   }\CommentTok{\# timing, kernel tables, cycle counters}
+\ExtensionTok{python} \AttributeTok{{-}m}\NormalTok{ cuda\_mlp.memory                         }\CommentTok{\# correctness + peak memory}
+\ExtensionTok{python} \AttributeTok{{-}m}\NormalTok{ cuda\_mlp.inductor\_dump default results/h200/inductor\_default 4096}
+\ExtensionTok{python}\NormalTok{ blog/figures.py }\KeywordTok{\&\&} \ExtensionTok{blog/build.sh}           \CommentTok{\# figures, HTML and LaTeX}
+\end{Highlighting}
+\end{Shaded}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+file
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+contents
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{mlp.py} & the PyTorch block \\
+\texttt{cuda\_mlp/csrc/mlp\_prefill.cu} & the kernels \\
+\texttt{cuda\_mlp/qwen3\_mlp.py} & \texttt{FusedMLPBlock} and the
+extension build \\
+\texttt{results/h200/inductor\_*/} & Inductor's graphs, IR and generated
+code \\
+\texttt{results/h200/triton\_stages\_silu\_mul/} & TTIR, TTGIR, LLVM IR,
+PTX and SASS of the SiLU kernel \\
+\end{longtable}
+}
+
+\section{Further reading}\label{further-reading}
+
+\begin{itemize}
+\tightlist
+\item
+  Simon Boehm, \href{https://siboehm.com/articles/22/CUDA-MMM}{How to
+  Optimize a CUDA Matmul Kernel for cuBLAS-like Performance}.
+\item
+  PyTorch,
+  \href{https://pytorch.org/docs/stable/torch.compiler.html}{\texttt{torch.compile}
+  documentation} and the
+  \href{https://dev-discuss.pytorch.org/t/torchinductor-a-pytorch-native-compiler-with-define-by-run-ir-and-symbolic-shapes/747}{TorchInductor
+  design posts}.
+\item
+  NVIDIA,
+  \href{https://docs.nvidia.com/cuda/parallel-thread-execution/}{PTX
+  ISA: asynchronous warpgroup matrix multiply (\texttt{wgmma})} and the
+  tensor copy instructions (\texttt{cp.async.bulk.tensor},
+  \texttt{cp.reduce.async.bulk.tensor}).
+\item
+  NVIDIA, \href{https://github.com/NVIDIA/cutlass}{CUTLASS}: the Hopper
+  warp-specialized GEMM designs.
+\item
+  Tri Dao et al., FlashAttention-3, for another use of WGMMA, TMA and
+  asynchrony on Hopper.
+\end{itemize}
+
+\end{document}

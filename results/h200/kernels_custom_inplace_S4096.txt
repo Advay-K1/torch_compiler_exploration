@@ -1,0 +1,6 @@
+--- custom_inplace
+calls    avg us           grid         block regs   smem  kernel
+    1    1065.9    [132, 1, 1]   [256, 1, 1]  255 229424  void (anonymous namespace)::mlp_kernel<((anonymous namespace)::Phase)0, 1, true, false>((anonymous namespace)::Args)
+    1     514.1    [132, 1, 1]   [256, 1, 1]  163 229424  void (anonymous namespace)::mlp_kernel<((anonymous namespace)::Phase)1, 1, true, false>((anonymous namespace)::Args)
+    1       9.2    [512, 1, 1]   [256, 1, 1]   32      0  (anonymous namespace)::rms_scale_kernel(__nv_bfloat16 const*, float*, int, float)
+launches/call 3   GPU busy/call 1.589 ms

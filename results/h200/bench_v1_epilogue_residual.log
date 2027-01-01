@@ -1,0 +1,182 @@
+torch 2.16.0+cu132 cuda 13.2 | NVIDIA H200 | SMs 132
+extension loaded in 2.0 s
+weights: Qwen3-8B layer 0
+
+== timing: ms per block call, back-to-back, median of rounds (TFLOP/s counts the 3 GEMMs: 6*S*4096*12288)
+/u/akadam2/.conda/envs/torch-latest/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+  S=1024: setup+compile 18 s
+    eager             0.700 ms   441.5 TFLOP/s   (spread 0.4%)
+    compile           0.511 ms   605.0 TFLOP/s   (spread 0.3%)
+    cublas_gemms      0.484 ms   639.3 TFLOP/s   (spread 0.2%)
+    custom            0.478 ms   647.0 TFLOP/s   (spread 0.1%)
+    custom_nofold     0.485 ms   637.3 TFLOP/s   (spread 0.0%)
+  S=2048: setup+compile 1 s
+    eager             1.366 ms   452.9 TFLOP/s   (spread 0.1%)
+    compile           1.006 ms   615.0 TFLOP/s   (spread 0.9%)
+    cublas_gemms      0.952 ms   649.5 TFLOP/s   (spread 0.3%)
+    custom            0.957 ms   646.6 TFLOP/s   (spread 0.1%)
+    custom_nofold     0.962 ms   643.2 TFLOP/s   (spread 0.3%)
+Autotune Choices Stats:
+{"num_choices": 22, "num_triton_choices": 21, "best_kernel": "mm", "best_time": 0.5241600275039673, "best_triton_pos": 1, "best_triton_time": 0.557919979095459, "best_triton_kernel": "triton_mm_41", "best_triton_kernel_desc": "ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=256, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8"}
+AUTOTUNE mm(4096x4096, 4096x12288)
+strides: [4096, 1], [1, 4096]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.5242 ms 100.0% 
+  triton_mm_41 0.5579 ms 93.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=256, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_38 0.6169 ms 85.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_39 0.6422 ms 81.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+  triton_mm_37 0.7160 ms 73.2% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_33 0.7505 ms 69.8% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=4
+  triton_mm_32 0.8788 ms 59.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_30 1.0554 ms 49.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_35 1.0600 ms 49.4% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_34 1.0642 ms 49.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 1.2062 seconds and 0.9856 seconds precompiling for 22 choices
+Autotune Choices Stats:
+{"num_choices": 22, "num_triton_choices": 21, "best_kernel": "mm", "best_time": 0.5110399723052979, "best_triton_pos": 1, "best_triton_time": 0.5311359763145447, "best_triton_kernel": "triton_mm_62", "best_triton_kernel_desc": "ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=256, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8"}
+AUTOTUNE mm(4096x12288, 12288x4096)
+strides: [12288, 1], [1, 12288]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 0.5110 ms 100.0% 
+  triton_mm_62 0.5311 ms 96.2% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=256, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_59 0.5834 ms 87.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_60 0.5966 ms 85.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+  triton_mm_58 0.7191 ms 71.1% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_54 0.7300 ms 70.0% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=4
+  triton_mm_53 0.8430 ms 60.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_51 1.0286 ms 49.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_55 1.0608 ms 48.2% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_56 1.1078 ms 46.1% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 1.1330 seconds and 0.0001 seconds precompiling for 22 choices
+  S=4096: setup+compile 10 s
+    eager             2.690 ms   459.8 TFLOP/s   (spread 0.4%)
+    compile           1.993 ms   620.6 TFLOP/s   (spread 0.5%)
+    autotune          1.996 ms   619.6 TFLOP/s   (spread 0.2%)
+    cublas_gemms      1.896 ms   652.4 TFLOP/s   (spread 0.2%)
+    custom            1.934 ms   639.6 TFLOP/s   (spread 0.0%)
+    custom_nofold     1.939 ms   637.9 TFLOP/s   (spread 0.3%)
+Autotune Choices Stats:
+{"num_choices": 22, "num_triton_choices": 21, "best_kernel": "mm", "best_time": 1.0385600328445435, "best_triton_pos": 1, "best_triton_time": 1.1030080318450928, "best_triton_kernel": "triton_mm_104", "best_triton_kernel_desc": "ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=256, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8"}
+AUTOTUNE mm(8192x4096, 4096x12288)
+strides: [4096, 1], [1, 4096]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 1.0386 ms 100.0% 
+  triton_mm_104 1.1030 ms 94.2% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=256, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_101 1.2553 ms 82.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_102 1.3263 ms 78.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+  triton_mm_100 1.3973 ms 74.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_96 1.4943 ms 69.5% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=4
+  triton_mm_95 1.7876 ms 58.1% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_98 2.0703 ms 50.2% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_97 2.0843 ms 49.8% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_93 2.1302 ms 48.8% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+SingleProcess AUTOTUNE benchmarking takes 1.3778 seconds and 1.1168 seconds precompiling for 22 choices
+Autotune Choices Stats:
+{"num_choices": 22, "num_triton_choices": 21, "best_kernel": "mm", "best_time": 1.0280959606170654, "best_triton_pos": 1, "best_triton_time": 1.0695359706878662, "best_triton_kernel": "triton_mm_125", "best_triton_kernel_desc": "ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=256, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8"}
+AUTOTUNE mm(8192x12288, 12288x4096)
+strides: [12288, 1], [1, 12288]
+dtypes: torch.bfloat16, torch.bfloat16
+  mm 1.0281 ms 100.0% 
+  triton_mm_125 1.0695 ms 96.1% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=256, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+  triton_mm_122 1.1633 ms 88.4% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_123 1.3721 ms 74.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=5, num_warps=8
+  triton_mm_121 1.4145 ms 72.7% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_117 1.4298 ms 71.9% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=128, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=4
+  triton_mm_116 1.7555 ms 58.6% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=64, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_114 2.1278 ms 48.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_118 2.1524 ms 47.8% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=128, BLOCK_N=64, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=3, num_warps=4
+  triton_mm_115 2.1740 ms 47.3% ACC_TYPE='tl.float32', ALLOW_TF32=False, BLOCK_K=32, BLOCK_M=64, BLOCK_N=128, EVEN_K=True, GROUP_M=8, USE_FAST_ACCUM=False, num_stages=4, num_warps=8
+SingleProcess AUTOTUNE benchmarking takes 1.3568 seconds and 0.0002 seconds precompiling for 22 choices
+  S=8192: setup+compile 10 s
+    eager             5.323 ms   464.8 TFLOP/s   (spread 0.4%)
+    compile           3.968 ms   623.5 TFLOP/s   (spread 0.4%)
+    autotune          3.961 ms   624.6 TFLOP/s   (spread 0.4%)
+    cublas_gemms      3.761 ms   657.7 TFLOP/s   (spread 0.0%)
+    custom            3.881 ms   637.5 TFLOP/s   (spread 0.2%)
+    custom_nofold     3.887 ms   636.5 TFLOP/s   (spread 0.2%)
+  S=16384: setup+compile 1 s
+    eager            10.639 ms   465.1 TFLOP/s   (spread 0.3%)
+    compile           7.952 ms   622.2 TFLOP/s   (spread 0.2%)
+    cublas_gemms      7.567 ms   653.9 TFLOP/s   (spread 0.4%)
+    custom            7.691 ms   643.3 TFLOP/s   (spread 0.1%)
+    custom_nofold     7.702 ms   642.4 TFLOP/s   (spread 0.1%)
+
+  summary (ms):  S | eager | compile | autotune | cublas_gemms | custom | custom_nofold
+    1024 | 0.700 | 0.511 | - | 0.484 | 0.478 | 0.485
+    2048 | 1.366 | 1.006 | - | 0.952 | 0.957 | 0.962
+    4096 | 2.690 | 1.993 | 1.996 | 1.896 | 1.934 | 1.939
+    8192 | 5.323 | 3.968 | 3.961 | 3.761 | 3.881 | 3.887
+   16384 | 10.639 | 7.952 | - | 7.567 | 7.691 | 7.702
+torch 2.16.0+cu132 cuda 13.2 | NVIDIA H200 | SMs 132
+extension loaded in 2.6 s
+weights: Qwen3-8B layer 0
+
+== kernels launched per block call (S=4096)
+USDT:2026-12-31 22:06:27 3688460:3688460 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-31 22:06:27 3688460:3688460 SyncActivityProfilerHandler.cpp:48] profiler_stop
+--- eager
+calls    avg us           grid         block regs   smem  kernel
+    3     516.0     [2, 66, 1]   [384, 1, 1]  168 213196  nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+    1     140.4  [49152, 1, 1]   [128, 1, 1]   40      0  void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::DivFunctor<float> >, std
+    1      96.8  [49152, 1, 1]   [128, 1, 1]   32      0  void at::native::vectorized_elementwise_kernel<4, at::native::neg_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#7}
+    2      48.3  [16384, 1, 1]   [128, 1, 1]   32      0  void at::native::vectorized_elementwise_kernel<4, at::native::converting_copy_kernel_cuda<c10::BFloat16, float>(at::TensorIteratorBase&)::{lambda(c10:
+    2      48.1      [4, 1, 1]   [128, 1, 1]   32      0  void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctorOnSelf_add<float>, std::array<char*, 2ul>, false>(int, at::native::CUDAFuncto
+    1      96.0  [49152, 1, 1]   [128, 1, 1]   32      0  void at::native::vectorized_elementwise_kernel<4, at::native::exp_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2}
+    2      47.7  [16384, 1, 1]   [128, 1, 1]   32      0  void at::native::vectorized_elementwise_kernel<8, at::native::converting_copy_kernel_cuda<float, c10::BFloat16>(at::TensorIteratorBase&)::{lambda(floa
+    1      67.3  [49152, 1, 1]   [128, 1, 1]   40      0  void at::native::vectorized_elementwise_kernel<8, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::
+    1      53.2  [65536, 1, 1]   [128, 1, 1]   19      0  void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_inter
+    1      44.2  [32768, 1, 1]   [128, 1, 1]   18      0  void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, 
+    1      33.7  [16384, 1, 1]   [128, 1, 1]   32      0  void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std
+    1      26.0    [256, 1, 1]   [32, 16, 1]   32     16  void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::ope
+    1      22.8  [16384, 1, 1]   [128, 1, 1]   34      0  void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunc
+    1       1.1      [4, 1, 1]   [128, 1, 1]   32      0  void at::native::vectorized_elementwise_kernel<4, at::native::sqrt_kernel_cuda(at::TensorIteratorBase&)::{lambda()#2}::operator()() const::{lambda()#2
+    1       1.1      [4, 1, 1]   [128, 1, 1]   32      0  void at::native::vectorized_elementwise_kernel<4, at::native::BUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std
+launches/call 20   GPU busy/call 2.419 ms
+/u/akadam2/.conda/envs/torch-latest/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+USDT:2026-12-31 22:06:29 3688460:3688460 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-31 22:06:29 3688460:3688460 SyncActivityProfilerHandler.cpp:48] profiler_stop
+--- compile
+calls    avg us           grid         block regs   smem  kernel
+    3     516.3     [2, 66, 1]   [384, 1, 1]  168 213196  nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+    1      66.9  [49152, 1, 1]   [128, 1, 1]   32      0  triton_poi_fused__to_copy__unsafe_view_add_div_exp_mul_neg_1
+    1      22.1   [4096, 1, 1]   [512, 1, 1]   25     64  triton_red_fused__to_copy_add_div_mul_sqrt_sum_0
+    1      21.4  [16384, 1, 1]   [128, 1, 1]   18      0  triton_poi_fused__unsafe_view_add_2
+launches/call 6   GPU busy/call 1.659 ms
+USDT:2026-12-31 22:06:29 3688460:3688460 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-31 22:06:29 3688460:3688460 SyncActivityProfilerHandler.cpp:48] profiler_stop
+--- autotune
+calls    avg us           grid         block regs   smem  kernel
+    2     520.3     [2, 66, 1]   [384, 1, 1]  168 213196  nvjet_sm90_tst_256x128_64x4_1x2_h_bz_coopA_TNT
+    1     533.4    [512, 1, 1]   [256, 1, 1]  171 196608  triton_tem_fused__to_copy__unsafe_view_add_div_exp_mm_mul_neg_t_view_2
+    1      66.8  [49152, 1, 1]   [128, 1, 1]   32      0  triton_poi_fused__to_copy__unsafe_view_add_div_exp_mul_neg_1
+    1      16.9   [2048, 1, 1]   [256, 1, 1]   32     64  triton_red_fused__to_copy_add_div_mul_sqrt_sum_0
+launches/call 5   GPU busy/call 1.658 ms
+USDT:2026-12-31 22:06:29 3688460:3688460 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-31 22:06:29 3688460:3688460 SyncActivityProfilerHandler.cpp:48] profiler_stop
+--- custom
+calls    avg us           grid         block regs   smem  kernel
+    1    1064.6    [132, 1, 1]   [256, 1, 1]  255 229424  void (anonymous namespace)::mlp_kernel<((anonymous namespace)::Phase)0, 1, true, false>((anonymous namespace)::Args)
+    1     532.0    [132, 1, 1]   [256, 1, 1]  196 229424  void (anonymous namespace)::mlp_kernel<((anonymous namespace)::Phase)1, 1, true, false>((anonymous namespace)::Args)
+    1       9.3    [512, 1, 1]   [256, 1, 1]   32      0  (anonymous namespace)::rms_scale_kernel(__nv_bfloat16 const*, float*, int, float)
+launches/call 3   GPU busy/call 1.606 ms
+USDT:2026-12-31 22:06:29 3688460:3688460 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-31 22:06:29 3688460:3688460 SyncActivityProfilerHandler.cpp:48] profiler_stop
+--- custom_nofold
+calls    avg us           grid         block regs   smem  kernel
+    1    1058.5    [132, 1, 1]   [256, 1, 1]  255 229424  void (anonymous namespace)::mlp_kernel<((anonymous namespace)::Phase)0, 1, false, false>((anonymous namespace)::Args)
+    1     532.7    [132, 1, 1]   [256, 1, 1]  196 229424  void (anonymous namespace)::mlp_kernel<((anonymous namespace)::Phase)1, 1, true, false>((anonymous namespace)::Args)
+    1      21.0    [512, 1, 1]   [256, 1, 1]   32      0  (anonymous namespace)::rmsnorm_kernel(__nv_bfloat16 const*, __nv_bfloat16 const*, __nv_bfloat16*, int, float)
+launches/call 3   GPU busy/call 1.612 ms
+torch 2.16.0+cu132 cuda 13.2 | NVIDIA H200 | SMs 132
+extension loaded in 0.2 s
+weights: Qwen3-8B layer 0
+
+== custom kernel cycle counters (per warpgroup, averaged): tile efficiency, time waiting on loads, epilogue
+  S=1024   gate+up  split 1 on 132 SMs: avg    413818 max    428684 clk | ideal    381300 = 88.9% of max | load wait 31.5% | epilogue  4.3%
+  S=1024   down     split 1 on 128 SMs: avg    238642 max    240920 clk | ideal    190650 = 79.1% of max | load wait 35.2% | epilogue  4.0%
+  S=4096   gate+up  split 1 on 132 SMs: avg   1642591 max   1705810 clk | ideal   1525201 = 89.4% of max | load wait 33.5% | epilogue  4.4%
+  S=4096   down     split 1 on 132 SMs: avg    920219 max    956656 clk | ideal    762601 = 79.7% of max | load wait 35.9% | epilogue  4.2%
+  S=16384  gate+up  split 1 on 132 SMs: avg   6559431 max   6653673 clk | ideal   6100806 = 91.7% of max | load wait 33.8% | epilogue  4.5%
+  S=16384  down     split 1 on 132 SMs: avg   3666422 max   3796822 clk | ideal   3050403 = 80.3% of max | load wait 36.4% | epilogue  4.2%
